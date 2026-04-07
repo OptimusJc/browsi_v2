@@ -1,0 +1,27 @@
+{
+  "name": "Browsi",
+  "tagline": "Elevating the Standard of Every Click",
+  "mission": "We don't just build websites; we engineer the way the world browses.",
+  "pillars": [
+    {
+      "title": "Performance",
+      "description": "Speed is not a feature; it's a foundation."
+    },
+    {
+      "title": "Intuition",
+      "description": "User experiences that feel as natural as breathing."
+    },
+    {
+      "title": "Impact",
+      "description": "Turning passive browsing into active engagement and conversion."
+    }
+  ],
+  "colors": {
+    "primary": "#94FC2E",
+    "secondary": "#788D02",
+    "tertiary": "#A1A005",
+    "background": "#0A0A0A",
+    "surface": "#1A1A1A",
+    "surface_light": "#262626"
+  }
+}
