@@ -32,14 +32,14 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col items-center justify-center px-6 overflow-hidden">
+      <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 md:pt-32 px-6 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: 'easeOut' }}
           className="text-center z-10 max-w-5xl"
         >
-          <h1 className="text-[12vw] md:text-[10vw] font-extrabold tracking-tighter leading-[0.8] mb-8">
+          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-[1] mb-8">
             {siteContent.home.hero.toUpperCase()}
           </h1>
           <div className="flex items-center justify-center gap-4 text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gray-500">
@@ -109,15 +109,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Capabilities Section */}
       <section className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-12">Browsi Modules</p>
+          <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-12">Our Capabilities</p>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
-            {['The Architecture', 'The Interface', 'The Engine', 'WCAG 2.3', 'Core Web Vitals'].map((service) => (
-              <h3 key={service} className="text-5xl md:text-7xl font-extrabold tracking-tighter text-gray-800 hover:text-white transition-colors cursor-default">
-                {service}
-              </h3>
+            {siteContent.services.modules.map((service) => (
+              <Link 
+                key={service.id} 
+                to={`/services/${service.id}`}
+                className="group relative"
+              >
+                <h3 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-gray-800 group-hover:text-white transition-all duration-500 cursor-pointer flex items-start gap-4">
+                  {service.title}
+                  <ArrowUpRight className="w-8 h-8 md:w-12 md:h-12 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 group-hover:-translate-y-2 transition-all duration-500 text-primary" />
+                </h3>
+              </Link>
             ))}
           </div>
         </div>

@@ -23,7 +23,7 @@ export default function WhoWeAre() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-32">
           {/* Left Side Label */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <div className="flex items-center gap-2 text-sm font-bold text-white">
               <div className="w-1.5 h-1.5 rounded-full bg-white" />
               Who are we?
@@ -31,7 +31,7 @@ export default function WhoWeAre() {
           </div>
 
           {/* Right Side Content */}
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-8">
             <h2 className="text-4xl md:text-6xl lg:text-4xl font-bold leading-[1.1] tracking-tight mb-12">
               Browsi is a modern web development agency that engineers the way the world browses. We turn passive browsing into active engagement through performance, intuition, and impact.
             </h2>

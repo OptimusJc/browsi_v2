@@ -155,46 +155,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Floating Badge with Eyes */}
-        <div className="absolute -top-16 right-0 z-40 w-40 h-40 hidden md:block">
-          <div className="relative w-full h-full flex items-center justify-center">
-            <motion.div
-              className="absolute inset-0"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            >
-              <svg className="w-full h-full" viewBox="0 0 100 100">
-                <defs>
-                  <path
-                    id="circlePath"
-                    d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                  />
-                </defs>
-                <text className="text-[8px] font-bold fill-primary uppercase tracking-widest">
-                  <textPath xlinkHref="#circlePath">
-                    Let's talk websites • Let's talk branding • Let's talk SEO •
-                  </textPath>
-                </text>
-              </svg>
-            </motion.div>
-
-            <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center gap-2 shadow-2xl relative z-10">
-              {[1, 2].map((i) => (
-                <div key={i} className="w-5 h-7 bg-white rounded-full relative overflow-hidden">
-                  <motion.div 
-                    className="absolute w-3 h-3 bg-black rounded-full"
-                    animate={{
-                      x: (mousePos.x / (typeof window !== 'undefined' ? window.innerWidth : 1) - 0.5) * 12,
-                      y: (mousePos.y / (typeof window !== 'undefined' ? window.innerHeight : 1) - 0.5) * 12,
-                    }}
-                    transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Huge Branding Text */}
         <div className="mb-20 overflow-hidden">
           <h2 className="text-[14vw] font-extrabold tracking-tighter leading-none text-white whitespace-nowrap">

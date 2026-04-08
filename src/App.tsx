@@ -8,6 +8,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'motion/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingBadge from './components/FloatingBadge';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import Services from './pages/Services';
@@ -64,6 +65,7 @@ export default function App() {
         <main className="flex-grow pt-20">
           <AnimatedRoutes />
         </main>
+        <FloatingBadge />
         <Footer />
       </div>
     </Router>
