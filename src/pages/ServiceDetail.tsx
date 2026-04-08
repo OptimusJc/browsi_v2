@@ -4,13 +4,41 @@ import { siteContent } from '@/src/data/content';
 import { CheckCircle2, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Accordion } from '@/src/components/Accordion';
 import SplitButton from '@/src/components/SplitButton';
-import faqsData from '@/src/data/faqs.json';
+import faqsDataRaw from '@/src/data/faqs.json';
 
-type ServiceId = keyof typeof faqsData;
+interface FAQItem {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+}
+
+const faqsData = faqsDataRaw as FAQItem[];
 
 export default function ServiceDetail() {
   const { id } = useParams<{ id: string }>();
   const service = siteContent.services.modules.find((m) => m.id === id);
+
+  const getRelevantFaqs = () => {
+    if (!id) return [];
+    
+    const categoryMap: Record<string, string> = {
+      'custom-web-development': 'Tech',
+      'ui-ux-design': 'Design',
+      'ecommerce-solutions': 'Strategy',
+      'seo-performance': 'Tech',
+      'digital-strategy': 'Strategy'
+    };
+
+    const targetCategory = categoryMap[id];
+    const categoryFaqs = faqsData.filter(faq => faq.category === targetCategory);
+    const generalFaqs = faqsData.filter(faq => faq.category === 'General');
+    
+    // Combine prioritizing category-specific, then fill with General up to 4
+    return [...categoryFaqs, ...generalFaqs].slice(0, 4);
+  };
+
+  const serviceFaqs = getRelevantFaqs();
 
   if (!service) {
     return (
@@ -121,7 +149,7 @@ export default function ServiceDetail() {
         </section>
 
         {/* FAQ Section */}
-        {id && faqsData[id as ServiceId] && (
+        {serviceFaqs.length > 0 && (
           <section className="py-32 border-t border-white/5">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
               <div>
@@ -136,7 +164,7 @@ export default function ServiceDetail() {
                 />
               </div>
               <div className="w-full">
-                <Accordion items={faqsData[id as ServiceId]} />
+                <Accordion items={serviceFaqs} />
               </div>
             </div>
           </section>
