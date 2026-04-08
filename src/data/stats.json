@@ -1,0 +1,23 @@
+{
+  "performance": {
+    "value": "98/100",
+    "label": "Avg. Core Web Vitals",
+    "description": "Average score across all 2026 launches."
+  },
+  "scale": {
+    "value": "1M+",
+    "label": "Monthly Interactions",
+    "description": "Architected for high-scale user engagement."
+  },
+  "efficiency": {
+    "value": "45-Day",
+    "label": "Avg. Deployment Cycle",
+    "description": "From strategy to full-scale deployment."
+  },
+  "impact": {
+    "value": "94%",
+    "label": "Conversion Lift",
+    "description": "Average lift provided to our partners."
+  },
+  "roi_benchmark": "2026 Industry Benchmark: Every 100ms reduction in load time correlates to a 9% increase in conversion rates."
+}

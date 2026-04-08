@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "beyond-the-grid",
+    "title": "Beyond the Grid: Why Organic Layouts are Winning in 2026",
+    "category": "Design",
+    "date": "April 8, 2026",
+    "readTime": "6 min read",
+    "excerpt": "Exploring how fluid, non-linear layouts mirror natural human browsing patterns to drive record-breaking user engagement.",
+    "content": "In 2026, the rigid grid systems that defined the early 2020s are giving way to something more fluid. Organic layouts—interfaces that prioritize rhythm and flow over strict alignment—are proving to be more than just a trend; they are a performance powerhouse.\n\nAt Browsi, we've observed that users interact with organic layouts for 30% longer than traditional grids. Why? Because these layouts mirror the way our eyes naturally scan the world. They feel less like a digital form and more like a curated experience.\n\nBy leveraging modern CSS features like Container Queries and Subgrid, we can now build these complex, non-linear designs without sacrificing performance or accessibility. The result is a browsing experience that feels as natural as breathing.",
+    "image": "https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1000&auto=format&fit=crop"
+  },
+  {
+    "slug": "speed-of-trust",
+    "title": "The Speed of Trust: How Sub-Second Load Times Drive Conversion",
+    "category": "Development",
+    "date": "April 5, 2026",
+    "readTime": "8 min read",
+    "excerpt": "Performance is the new foundation of trust. Learn how sub-second LCP scores correlate to conversions.",
+    "content": "In the digital economy of 2026, speed isn't just a technical metric—it's a psychological one. When a site loads in under 500ms, it creates an immediate sense of reliability and authority. We call this 'The Speed of Trust'.\n\nOur data shows that every 100ms reduction in load time correlates to a 9% increase in conversion rates. For high-growth brands, this isn't just about SEO; it's about the bottom line. Browsi's engineering philosophy centers on this millisecond-level optimization.\n\nWe utilize edge-native architectures and predictive asset loading to ensure that by the time a user thinks about clicking, the content is already there. In 2026, if you're not fast, you're invisible.",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop"
+  },
+  {
+    "slug": "agentic-web-design",
+    "title": "Agentic Web Design: Preparing Your Brand for the AI-Browser Era",
+    "category": "AI Trends",
+    "date": "March 28, 2026",
+    "readTime": "10 min read",
+    "excerpt": "Optimizing digital experiences for both human intuition and machine readability as AI agents browse the web.",
+    "content": "The way the world browses is changing. In 2026, your primary user might not be a human—it might be an AI agent acting on their behalf. Agentic Web Design is the practice of building sites that are equally intuitive for humans and readable for machines.\n\nThis means moving beyond simple meta tags. It requires structured data that describes the 'intent' of a page, not just its content. Browsi is at the forefront of this shift, engineering semantic architectures that allow AI agents to navigate, understand, and interact with your brand seamlessly.\n\nPreparing for the AI-browser era isn't about replacing the human experience; it's about extending it. A site that an AI can navigate efficiently is, by definition, a site that is well-structured and accessible for everyone.",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop"
+  }
+]

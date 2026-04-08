@@ -8,11 +8,26 @@ interface WorkCardProps {
   client: string;
   year: string;
   image: string;
+  description?: string;
+  tags?: string[];
+  impact?: string;
+  url?: string;
   className?: string;
   showBadge?: boolean;
 }
 
-export default function WorkCard({ title, client, year, image, className, showBadge }: WorkCardProps) {
+export default function WorkCard({ 
+  title, 
+  client, 
+  year, 
+  image, 
+  description, 
+  tags, 
+  impact, 
+  url, 
+  className, 
+  showBadge 
+}: WorkCardProps) {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -24,6 +39,10 @@ export default function WorkCard({ title, client, year, image, className, showBa
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [showBadge]);
 
+  const handleClick = () => {
+    if (url) window.open(url, '_blank', 'no-referrer');
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -34,25 +53,46 @@ export default function WorkCard({ title, client, year, image, className, showBa
         "group cursor-pointer relative",
         className
       )}
+      onClick={handleClick}
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-surface mb-8">
         <img
           src={image}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
           referrerPolicy="no-referrer"
         />
         
-        {/* Overlay with large arrow button */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 bg-black/20 backdrop-blur-[2px]">
-          <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
-            whileHover={{ scale: 1.1 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-2xl"
-          >
-            <ArrowUpRight className="w-10 h-10 text-background stroke-[3]" />
-          </motion.div>
+        {/* Overlay with Content Reveal */}
+        <div className="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 bg-black/60 backdrop-blur-[4px]">
+          <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 space-y-4">
+            {tags && (
+              <div className="flex flex-wrap gap-2">
+                {tags.map(tag => (
+                  <span key={tag} className="px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            
+            <p className="text-white text-lg font-medium leading-relaxed">
+              {description}
+            </p>
+
+            {impact && (
+              <div className="pt-4 border-t border-white/10">
+                <p className="text-[10px] text-primary font-bold uppercase tracking-[0.2em] mb-1">Browsi Impact</p>
+                <p className="text-xs text-gray-300 italic">"{impact}"</p>
+              </div>
+            )}
+
+            <div className="pt-4">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                <ArrowUpRight className="w-6 h-6 text-background stroke-[3]" />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Optional Interactive Badge */}

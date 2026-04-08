@@ -6,6 +6,8 @@ import WhoWeAre from '@/src/components/WhoWeAre';
 import SplitButton from '@/src/components/SplitButton';
 
 import { siteContent } from '@/src/data/content';
+import stats from '@/src/data/stats.json';
+import projects from '@/src/data/projects.json';
 
 const blogPosts = [
   {
@@ -81,16 +83,30 @@ export default function Home() {
       <WhoWeAre />
 
       {/* Stats Section */}
-      <section className="py-32 px-6 bg-surface/30">
+      <section className="py-32 px-6 bg-surface/30 relative group">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
           <div>
-            <h2 className="text-7xl md:text-9xl font-extrabold text-primary tracking-tighter mb-4">94%</h2>
-            <p className="text-2xl md:text-3xl font-bold tracking-tight mb-8">INCREASE</p>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-md">
+            <div className="flex items-baseline gap-4 mb-4">
+              <h2 className="text-7xl md:text-9xl font-extrabold text-primary tracking-tighter">{stats.impact.value}</h2>
+              <p className="text-2xl md:text-3xl font-bold tracking-tight">INCREASE</p>
+            </div>
+            <p className="text-gray-400 text-lg leading-relaxed max-w-md mb-12">
               "The Browsi Modules redefined our brand's presence. 
               They didn't just build a site; they built a digital ecosystem that breathes."
             </p>
-            <div className="mt-8 flex items-center gap-4">
+            
+            <div className="grid grid-cols-2 gap-12 border-t border-white/5 pt-12">
+              <div>
+                <p className="text-4xl font-extrabold text-white mb-2">{stats.performance.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.performance.label}</p>
+              </div>
+              <div>
+                <p className="text-4xl font-extrabold text-white mb-2">{stats.efficiency.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.efficiency.label}</p>
+              </div>
+            </div>
+
+            <div className="mt-16 flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-surface-light border border-white/10" />
               <div>
                 <p className="font-bold">Sarah Jenkins</p>
@@ -102,9 +118,13 @@ export default function Home() {
             <img 
               src="https://picsum.photos/seed/kinetic/800/800" 
               alt="Kinetic Design" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               referrerPolicy="no-referrer"
             />
+            <div className="absolute bottom-8 left-8 right-8 p-6 glass-card opacity-0 group-hover:opacity-100 transition-opacity">
+              <p className="text-[10px] text-primary font-bold uppercase tracking-widest mb-2">ROI Insight</p>
+              <p className="text-xs text-gray-300 leading-relaxed">{stats.roi_benchmark}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -137,16 +157,24 @@ export default function Home() {
             {/* Left Column */}
             <div className="space-y-24">
               <WorkCard 
-                title="Headless Commerce for 'Aura'" 
-                client="Aura Fashion" 
-                year="2026"
-                image="https://picsum.photos/seed/aura/800/1000" 
+                title={projects[0].name} 
+                client={projects[0].name} 
+                year={projects[0].year}
+                image={projects[0].image}
+                description={projects[0].description}
+                tags={projects[0].tags}
+                impact={projects[0].impact}
+                url={projects[0].url}
               />
               <WorkCard 
-                title="Interactive Storytelling for 'Nexus'" 
-                client="Nexus Studio" 
-                year="2026"
-                image="https://picsum.photos/seed/nexus/800/1000" 
+                title={projects[1].name} 
+                client={projects[1].name} 
+                year={projects[1].year}
+                image={projects[1].image}
+                description={projects[1].description}
+                tags={projects[1].tags}
+                impact={projects[1].impact}
+                url={projects[1].url}
               />
             </div>
 
@@ -163,10 +191,14 @@ export default function Home() {
               </div>
 
               <WorkCard 
-                title="AI-Driven UX for 'Synthetix'" 
-                client="Synthetix" 
-                year="2026"
-                image="https://picsum.photos/seed/synthetix/800/1000" 
+                title={projects[2].name} 
+                client={projects[2].name} 
+                year={projects[2].year}
+                image={projects[2].image}
+                description={projects[2].description}
+                tags={projects[2].tags}
+                impact={projects[2].impact}
+                url={projects[2].url}
                 showBadge
               />
               

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { siteContent } from '@/src/data/content';
+import stats from '@/src/data/stats.json';
 
 const team = [
   { name: 'Julian Browsi', role: 'Founder / CD', image: 'https://picsum.photos/seed/julian/400/500' },
@@ -32,16 +33,16 @@ export default function About() {
               Our philosophy is built on the belief that a website should be as <span className="text-primary italic">natural to use as breathing.</span>
             </h2>
             <p className="text-xl text-gray-400 leading-relaxed mb-8">
-              {siteContent.about.philosophy}
+              At Browsi, we measure our success by the milliseconds we save our users and the conversion lift we provide our partners. In a digital economy where attention is the primary currency, we engineer the speed and stability required to capture it.
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <p className="text-3xl font-extrabold mb-2">14+</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">Years Experience</p>
+                <p className="text-3xl font-extrabold mb-2 text-primary">{stats.performance.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.performance.label}</p>
               </div>
               <div>
-                <p className="text-3xl font-extrabold mb-2">250+</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">Projects Delivered</p>
+                <p className="text-3xl font-extrabold mb-2 text-primary">{stats.impact.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.impact.label}</p>
               </div>
             </div>
           </div>
@@ -72,18 +73,24 @@ export default function About() {
           </div>
         </section>
 
-        <section className="py-20 border-y border-white/5 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        <section className="py-20 border-y border-white/5 grid grid-cols-2 md:grid-cols-4 gap-12 text-center relative group">
           {[
-            { val: '14+', label: 'Years' },
-            { val: '250+', label: 'Projects' },
-            { val: '42', label: 'Awards' },
-            { val: '12', label: 'Countries' },
+            stats.performance,
+            stats.scale,
+            stats.efficiency,
+            stats.impact
           ].map((stat) => (
-            <div key={stat.label}>
-              <p className="text-5xl md:text-7xl font-extrabold text-primary tracking-tighter mb-2">{stat.val}</p>
+            <div key={stat.label} className="relative">
+              <p className="text-5xl md:text-7xl font-extrabold text-primary tracking-tighter mb-2">{stat.value}</p>
               <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stat.label}</p>
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-48 p-3 bg-surface border border-white/10 rounded-xl text-[10px] text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+                {stat.description}
+              </div>
             </div>
           ))}
+          <div className="col-span-full mt-12 text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium">
+            * {stats.roi_benchmark}
+          </div>
         </section>
       </div>
     </div>

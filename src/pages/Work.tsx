@@ -1,17 +1,30 @@
 import WorkCard from '@/src/components/WorkCard';
 import { motion } from 'motion/react';
-import { siteContent } from '@/src/data/content';
-
-const works = siteContent.gallery.map((work, i) => ({
-  ...work,
-  year: '2026',
-  image: `https://picsum.photos/seed/work-${i}/800/1000`,
-  client: work.title.split("'")[1] || 'Browsi Labs'
-}));
+import projects from '@/src/data/projects.json';
 
 export default function Work() {
   return (
     <div className="py-20 px-6">
+      {/* SEO Schema */}
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "name": "Browsi Gallery",
+          "description": "A collection of high-performance digital projects engineered by Browsi.",
+          "hasPart": projects.map(p => ({
+            "@type": "CreativeWork",
+            "name": p.name,
+            "description": p.description,
+            "url": p.url,
+            "creator": {
+              "@type": "Organization",
+              "name": "Browsi"
+            }
+          }))
+        })}
+      </script>
+
       <div className="max-w-7xl mx-auto">
         <header className="mb-32">
           <motion.p
@@ -41,15 +54,25 @@ export default function Work() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24">
-          {works.map((work, index) => (
+          {projects.map((project, index) => (
             <motion.div
-              key={work.title}
+              key={project.name}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
+              className={index % 2 !== 0 ? "md:mt-32" : ""}
             >
-              <WorkCard {...work} />
+              <WorkCard 
+                title={project.name}
+                client={project.name}
+                year={project.year}
+                image={project.image}
+                description={project.description}
+                tags={project.tags}
+                impact={project.impact}
+                url={project.url}
+              />
             </motion.div>
           ))}
         </div>
