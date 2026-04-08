@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -8,29 +9,26 @@ import SplitButton from '@/src/components/SplitButton';
 import { siteContent } from '@/src/data/content';
 import stats from '@/src/data/stats.json';
 import projects from '@/src/data/projects.json';
-
-const blogPosts = [
-  {
-    title: "Engineering Intuition: The Browsi Philosophy",
-    readTime: "6 min read",
-    image: "https://picsum.photos/seed/philosophy/800/600",
-    excerpt: "How we approach digital architecture to create experiences that feel as natural as breathing."
-  },
-  {
-    title: "Core Web Vitals 2026: The New Benchmarks",
-    readTime: "10 min read",
-    image: "https://picsum.photos/seed/vitals/800/600",
-    excerpt: "Staying ahead of the curve with the latest performance standards for the modern web."
-  },
-  {
-    title: "Headless Commerce: Beyond the Storefront",
-    readTime: "4 min read",
-    image: "https://picsum.photos/seed/headless/800/600",
-    excerpt: "Why the future of e-commerce is decoupled, fast, and infinitely scalable."
-  }
-];
+import posts from '@/src/data/posts.json';
 
 export default function Home() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const scrollAmount = window.innerWidth < 768 ? clientWidth * 0.8 : 432; // 400px card + 32px gap
+      const scrollTo = direction === 'left' 
+        ? scrollLeft - scrollAmount 
+        : scrollLeft + scrollAmount;
+      
+      scrollRef.current.scrollTo({
+        left: scrollTo,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -336,10 +334,16 @@ export default function Home() {
 
               {/* Navigation Arrows */}
               <div className="hidden lg:flex gap-4 mt-24">
-                <button className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
+                <button 
+                  onClick={() => scroll('left')}
+                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                >
                   <ArrowLeft className="w-5 h-5 text-white" />
                 </button>
-                <button className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
+                <button 
+                  onClick={() => scroll('right')}
+                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                >
                   <ArrowRight className="w-5 h-5 text-white" />
                 </button>
               </div>
@@ -347,36 +351,41 @@ export default function Home() {
 
             {/* Blog Cards Row */}
             <div className="lg:w-2/3">
-              <div className="flex gap-8 overflow-x-auto pb-8 scrollbar-hide no-scrollbar">
-                {blogPosts.map((post, index) => (
+              <div 
+                ref={scrollRef}
+                className="flex gap-8 overflow-x-auto pb-8 scrollbar-hide no-scrollbar scroll-smooth"
+              >
+                {posts.map((post, index) => (
                   <motion.div
-                    key={index}
+                    key={post.slug}
                     initial={{ opacity: 0, x: 50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
                     className="flex-shrink-0 w-[85vw] md:w-[400px] group cursor-pointer"
                   >
-                    <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden mb-8">
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2 text-sm text-gray-400 font-medium">
-                        <div className="w-1 h-1 rounded-full bg-gray-400" />
-                        {post.readTime}
+                    <Link to={`/blog/${post.slug}`} className="block">
+                      <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden mb-8">
+                        <img 
+                          src={post.image} 
+                          alt={post.title}
+                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                          referrerPolicy="no-referrer"
+                        />
                       </div>
-                      <h3 className="text-3xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="text-gray-400 line-clamp-2 text-lg">
-                        {post.excerpt}
-                      </p>
-                    </div>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-2 text-sm text-gray-400 font-medium">
+                          <div className="w-1 h-1 rounded-full bg-primary" />
+                          {post.readTime}
+                        </div>
+                        <h3 className="text-3xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">
+                          {post.title}
+                        </h3>
+                        <p className="text-gray-400 line-clamp-2 text-lg">
+                          {post.excerpt}
+                        </p>
+                      </div>
+                    </Link>
                   </motion.div>
                 ))}
               </div>
