@@ -38,7 +38,7 @@ export default function Work() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-7xl md:text-[10vw] font-extrabold tracking-tighter leading-none"
+            className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none"
           >
             THE<br />GALLERY<span className="text-primary">.</span>
           </motion.h1>

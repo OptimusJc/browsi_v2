@@ -32,7 +32,7 @@ export default function Blog() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-7xl md:text-[10vw] font-extrabold tracking-tighter leading-none mb-12"
+            className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none mb-12"
           >
             THE BLOG<span className="text-primary">.</span>
           </motion.h1>

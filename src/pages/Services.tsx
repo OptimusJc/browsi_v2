@@ -11,7 +11,7 @@ export default function Services() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-32">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">{main.title}</p>
-          <h1 className="text-7xl md:text-[7vw] font-extrabold tracking-tighter leading-none mb-12">
+          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none mb-12">
             THE<br />MODULES<span className="text-primary">.</span>
           </h1>
           
@@ -68,7 +68,7 @@ export default function Services() {
           </div>
         </section>
 
-        <section className="py-32 bg-primary rounded-[4rem] text-background px-12 text-center">
+        <section className="py-20 bg-primary rounded-[4rem] text-background px-12 text-center">
           <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8">READY TO BUILD?</h2>
           <p className="text-xl md:text-2xl font-bold mb-12 opacity-80">Let's discuss your next digital expansion.</p>
           <div className="flex flex-col md:flex-row justify-center gap-6">

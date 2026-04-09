@@ -10,7 +10,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-32">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">Get in Touch</p>
-          <h1 className="text-7xl md:text-[10vw] font-extrabold tracking-tighter leading-none">
+          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none">
             {cta.toUpperCase()}
           </h1>
         </header>

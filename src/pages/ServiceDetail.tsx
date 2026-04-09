@@ -74,7 +74,7 @@ export default function ServiceDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-7xl md:text-[10vw] font-extrabold tracking-tighter leading-none mb-12"
+            className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none mb-12"
           >
             {service.title.toUpperCase()}<span className="text-primary">.</span>
           </motion.h1>
@@ -136,7 +136,7 @@ export default function ServiceDetail() {
         </div>
 
         {/* Standards Section */}
-        <section className="py-32 border-t border-white/5">
+        <section className="py-20 border-t border-white/5">
           <h2 className="text-4xl font-extrabold tracking-tight mb-20 text-center">Standards we live by</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {siteContent.services.standards.map((standard) => (
@@ -150,7 +150,7 @@ export default function ServiceDetail() {
 
         {/* FAQ Section */}
         {serviceFaqs.length > 0 && (
-          <section className="py-32 border-t border-white/5">
+          <section className="py-20 border-t border-white/5">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
               <div>
                 <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] mb-12">

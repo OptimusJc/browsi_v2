@@ -19,7 +19,7 @@ export default function WhoWeAre() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={containerRef} className="py-40 px-6 relative overflow-hidden bg-background">
+    <section ref={containerRef} className="py-20 px-6 relative overflow-hidden bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-32">
           {/* Left Side Label */}
@@ -32,7 +32,7 @@ export default function WhoWeAre() {
 
           {/* Right Side Content */}
           <div className="lg:col-span-8">
-            <h2 className="text-4xl md:text-6xl lg:text-4xl font-bold leading-[1.1] tracking-tight mb-12">
+            <h2 className="text-4xl lg:text-4xl font-bold leading-[1.1] tracking-tight mb-12">
               Browsi is a modern web development agency that engineers the way the world browses. We turn passive browsing into active engagement through performance, intuition, and impact.
             </h2>
 

@@ -32,12 +32,12 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 md:pt-32 px-6 overflow-hidden">
+      <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 lg:pt-32 px-6 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: 'easeOut' }}
-          className="text-center z-10 max-w-5xl"
+          className="text-center z-10 max-w-5xl xl:max-w-7xl"
         >
           <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-[1] mb-8">
             {siteContent.home.hero.toUpperCase()}
@@ -81,7 +81,7 @@ export default function Home() {
       <WhoWeAre />
 
       {/* Stats Section */}
-      <section className="py-32 px-6 bg-surface/30 relative group">
+      <section className="py-20 px-6 bg-surface/30 relative group">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
           <div>
             <div className="flex items-baseline gap-4 mb-4">
@@ -128,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* Capabilities Section */}
-      <section className="py-32 px-6">
+      <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-12">Our Capabilities</p>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* Featured Work */}
-      <section className="py-32 px-6 bg-background">
+      <section className="py-20 px-6 bg-background">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
             {/* Left Column */}
@@ -213,7 +213,7 @@ export default function Home() {
       {/* Infinite Scroll Marquee Section */}
       <Link 
         to="/contact" 
-        className="block bg-background border-y border-white/5 py-20 md:py-32 overflow-hidden group relative"
+        className="block bg-background border-y border-white/5 py-20 overflow-hidden group relative"
       >
         <div className="flex flex-col gap-4 md:gap-8">
           {/* Row 1: Left to Right */}
@@ -311,7 +311,7 @@ export default function Home() {
       </Link>
 
       {/* Blog Section */}
-      <section className="py-32 px-6 bg-background overflow-hidden">
+      <section className="py-20 px-6 bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
             {/* Header Content */}

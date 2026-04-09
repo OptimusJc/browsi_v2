@@ -14,7 +14,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-32">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">Our Story</p>
-          <h1 className="text-7xl md:text-[10vw] font-extrabold tracking-tighter leading-none">
+          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none">
             CRAFTING<br />SINCE <span className="text-primary">2010.</span>
           </h1>
         </header>
