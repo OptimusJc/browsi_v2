@@ -85,22 +85,22 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
           <div>
             <div className="flex items-baseline gap-4 mb-4">
-              <h2 className="text-7xl md:text-9xl font-extrabold text-primary tracking-tighter">{stats.impact.value}</h2>
-              <p className="text-2xl md:text-3xl font-bold tracking-tight">INCREASE</p>
+              <h2 className="text-7xl md:text-9xl font-extrabold text-primary tracking-tighter">{stats.performance.value}</h2>
+              <p className="text-2xl md:text-3xl font-bold tracking-tight">PERFORMANCE</p>
             </div>
             <p className="text-gray-400 text-lg leading-relaxed max-w-md mb-12">
-              "The Browsi Modules redefined our brand's presence. 
-              They didn't just build a site; they built a digital ecosystem that breathes."
+              "Browsi doesn't just build websites; they engineer digital foundations. 
+              Our performance metrics didn't just improve—they transformed."
             </p>
             
             <div className="grid grid-cols-2 gap-12 border-t border-white/5 pt-12">
               <div>
-                <p className="text-4xl font-extrabold text-white mb-2">{stats.performance.value}</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.performance.label}</p>
+                <p className="text-4xl font-extrabold text-white mb-2">{stats.established.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.established.label}</p>
               </div>
               <div>
-                <p className="text-4xl font-extrabold text-white mb-2">{stats.efficiency.value}</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.efficiency.label}</p>
+                <p className="text-4xl font-extrabold text-white mb-2">{stats.launches.value}</p>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.launches.label}</p>
               </div>
             </div>
 

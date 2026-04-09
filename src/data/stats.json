@@ -1,18 +1,18 @@
 {
   "performance": {
-    "value": "98/100",
-    "label": "Avg. Core Web Vitals",
-    "description": "Average score across all 2026 launches."
+    "value": "95+",
+    "label": "Core Web Vitals",
+    "description": "100% of our projects are optimized for maximum browsing performance."
   },
-  "scale": {
-    "value": "1M+",
-    "label": "Monthly Interactions",
-    "description": "Architected for high-scale user engagement."
+  "launches": {
+    "value": "20+",
+    "label": "Proven Launches",
+    "description": "Successful delivery across Automotive, Education, and Retail."
   },
-  "efficiency": {
-    "value": "45-Day",
-    "label": "Avg. Deployment Cycle",
-    "description": "From strategy to full-scale deployment."
+  "established": {
+    "value": "2021",
+    "label": "Year Established",
+    "description": "5 years of focused SME growth."
   },
   "impact": {
     "value": "94%",
