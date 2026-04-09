@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import WorkCard from '@/src/components/WorkCard';
 import WhoWeAre from '@/src/components/WhoWeAre';
 import SplitButton from '@/src/components/SplitButton';
+import Testimonials from '@/src/components/Testimonials';
 
 import { siteContent } from '@/src/data/content';
 import stats from '@/src/data/stats.json';
@@ -309,6 +310,9 @@ export default function Home() {
           </div>
         </div>
       </Link>
+
+      {/* Testimonials Section */}
+      <Testimonials />
 
       {/* Blog Section */}
       <section className="py-20 px-6 bg-background overflow-hidden">

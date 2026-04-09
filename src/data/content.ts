@@ -14,12 +14,12 @@ export const siteContent = {
     },
     {
       title: "AI-Driven UX for 'Synthetix'",
-      description: "A predictive interface that anticipates user needs, reducing friction and maximizing conversion through intuitive design modules.",
+      description: "A predictive interface that anticipates user needs, reducing friction and maximizing conversion through intuitive design patterns.",
     },
   ],
   services: {
     main: {
-      title: "Browsi Modules",
+      title: "Core Capabilities",
       description: "Our core services are built to scale, perform, and convert.",
     },
     modules: [

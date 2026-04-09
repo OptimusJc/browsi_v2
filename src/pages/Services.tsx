@@ -12,11 +12,11 @@ export default function Services() {
         <header className="mb-32">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">{main.title}</p>
           <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none mb-12">
-            THE<br />MODULES<span className="text-primary">.</span>
+            THE<br />CAPABILITIES<span className="text-primary">.</span>
           </h1>
           
           <div className="flex flex-wrap gap-4">
-            {['Architecture', 'Interface', 'Engine', 'WCAG 2.3', 'Core Web Vitals'].map((tag) => (
+            {['Full-Stack Dev', 'UI/UX Design', 'E-commerce', 'SEO Performance', 'Headless CMS', 'Digital Strategy'].map((tag) => (
               <span key={tag} className="px-6 py-2 border border-white/10 rounded-full text-xs font-bold uppercase tracking-widest text-gray-400">
                 {tag}
               </span>
