@@ -22,7 +22,7 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
@@ -42,7 +42,7 @@ export default function Testimonials() {
                   </div>
                 </div>
 
-                <blockquote className="text-xl md:text-2xl font-medium leading-relaxed text-gray-200 mb-12">
+                <blockquote className="text-xl 2xl:text-2xl font-medium leading-relaxed text-gray-200 mb-12">
                   "{testimonial.quote}"
                 </blockquote>
               </div>
