@@ -23,7 +23,7 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[10vw] md:text-[7vw] font-extrabold tracking-tighter leading-[0.9] max-w-5xl"
+            className="text-[10vw] md:text-[7vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-[0.9] max-w-5xl"
           >
             ENGINEERING HIGH-PERFORMANCE DIGITAL PRODUCTS SINCE 2021.
           </motion.h1>

@@ -140,8 +140,15 @@ export default function Footer() {
           <div className="max-w-md">
             <div className="text-3xl font-black tracking-tighter mb-4">Browsi<span className="text-primary">.</span></div>
             <p className="text-gray-400 font-medium leading-relaxed">
-              Engineering the future of how the world browses.
+              We build the high-performance foundations your business needs to grow. Every line of code is written with scalability and speed as the primary objectives.
             </p>
+            <div className="flex items-center justify-start pt-8 gap-2 text-xs font-bold tracking-[0.3em] uppercase text-gray-500">
+              <span>Performance</span>
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span>Intuition</span>
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span>Impact</span>
+            </div>
           </div>
           <div className="flex flex-col gap-4 lg:items-end text-gray-400 text-sm font-medium">
             <div className="flex items-center gap-3">
@@ -157,7 +164,7 @@ export default function Footer() {
 
         {/* Huge Branding Text */}
         <div className="mb-20 overflow-hidden hidden md:block">
-          <h2 className="text-[11vw] lg:text-[11vw] font-extrabold tracking-tighter leading-[1.3] text-white whitespace-nowrap">
+          <h2 className="text-[11vw] lg:text-[11vw] 2xl:text-[7.75vw] font-extrabold tracking-tighter leading-[1.3] text-white whitespace-nowrap">
             Crafting since 2021
           </h2>
         </div>

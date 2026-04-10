@@ -33,14 +33,14 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 lg:pt-32 px-6 overflow-hidden">
+      <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 lg:pt-32 2xl:pt-16 px-6 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: 'easeOut' }}
           className="text-center z-10 max-w-5xl xl:max-w-7xl"
         >
-          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-[1] mb-8">
+          <h1 className="text-[12vw] md:text-[8vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-[1] mb-8">
             {siteContent.home.hero.toUpperCase()}
           </h1>
           <div className="flex items-center justify-center gap-4 text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gray-500">
@@ -230,7 +230,7 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[10vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
                     Ready to start browsing your future?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
@@ -252,7 +252,7 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[10vw] font-medium tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-medium tracking-tighter text-white">
                     Ready to start browsing your future?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
@@ -276,7 +276,7 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[10vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
                     Let's talk.
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
@@ -298,7 +298,7 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[10vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
                     Let's talk.
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
@@ -312,7 +312,7 @@ export default function Home() {
       </Link>
 
       {/* Testimonials Section */}
-      <Testimonials />
+      // <Testimonials />
 
       {/* Blog Section */}
       <section className="py-20 px-6 bg-background overflow-hidden">

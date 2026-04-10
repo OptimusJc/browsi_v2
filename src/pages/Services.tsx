@@ -11,7 +11,7 @@ export default function Services() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-32">
           <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">{main.title}</p>
-          <h1 className="text-[12vw] md:text-[8vw] font-extrabold tracking-tighter leading-none mb-12">
+          <h1 className="text-[12vw] md:text-[8vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-none mb-12">
             THE<br />CAPABILITIES<span className="text-primary">.</span>
           </h1>
           
