@@ -89,7 +89,7 @@ export const siteContent = {
   },
   contact: {
     cta: "Ready to start browsing your future? Let’s talk.",
-    email: "hello@browsi.agency",
+    email: "hello@browsidigital.com",
     location: "Digital First, Global Reach.",
   },
 };

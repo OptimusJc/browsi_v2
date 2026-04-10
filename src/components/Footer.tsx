@@ -164,7 +164,7 @@ export default function Footer() {
 
         {/* Huge Branding Text */}
         <div className="mb-20 overflow-hidden hidden md:block">
-          <h2 className="text-[11vw] lg:text-[11vw] 2xl:text-[7.75vw] font-extrabold tracking-tighter leading-[1.3] text-white whitespace-nowrap">
+          <h2 className="text-[11vw] lg:text-[10.75vw] 2xl:text-[7.75vw] font-extrabold tracking-tighter leading-[1.3] text-white whitespace-nowrap">
             Crafting since 2021
           </h2>
         </div>
