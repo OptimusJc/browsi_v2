@@ -1,3 +1,5 @@
+import { services } from './services';
+
 export const siteContent = {
   home: {
     hero: "Browsi: Elevating the Standard of Every Click.",
@@ -5,63 +7,22 @@ export const siteContent = {
   },
   services: {
     main: {
-      title: "Core Capabilities",
-      description: "Our core services are built to scale, perform, and convert.",
+      title: "Our Services",
+      description: "We build websites, online stores and business systems for companies in Kenya. Pick a service to see what you get and how it works.",
     },
-    modules: [
-      {
-        id: "custom-web-development",
-        title: "Custom Web Development",
-        subtitle: "The Architecture",
-        description: "Building high-performance, scalable code. We build robust, scalable backends and frontends that serve as the skeleton of your digital presence.",
-        cta: "Build your architecture",
-        features: ["Headless Architecture", "Scalable Infrastructure", "API-First Design", "Custom Backend Systems"]
-      },
-      {
-        id: "ui-ux-design",
-        title: "UI/UX Design",
-        subtitle: "The Interface",
-        description: "Creating intuitive, beautiful user interfaces. Crafting accessible interfaces that users love to interact with.",
-        cta: "Design your interface",
-        features: ["User-Centric Design", "Interactive Storytelling", "Brand Identity", "Accessibility First"]
-      },
-      {
-        id: "ecommerce-solutions",
-        title: "E-commerce Solutions",
-        subtitle: "The Marketplace",
-        description: "Optimizing seamless online shopping experiences. We build high-conversion storefronts that drive global growth.",
-        cta: "Scale your store",
-        features: ["Shopify Plus Experts", "Headless Commerce", "Payment Integration", "Inventory Sync"]
-      },
-      {
-        id: "seo-performance",
-        title: "SEO & Performance Optimization",
-        subtitle: "The Engine",
-        description: "Boosting rankings and load speeds. We fine-tune every line of code to ensure your site is fast, visible, and impactful.",
-        cta: "Tune your engine",
-        features: ["Core Web Vitals 2026", "SEO Strategy", "Conversion Optimization", "Performance Engineering"]
-      },
-      {
-        id: "digital-strategy",
-        title: "Digital Strategy & Consultation",
-        subtitle: "The Roadmap",
-        description: "Aligning technology with business goals. We provide the strategic roadmap for your digital transformation.",
-        cta: "Plan your strategy",
-        features: ["Market Analysis", "Tech Stack Audit", "Growth Consulting", "Digital Roadmap"]
-      },
-    ],
+    modules: services,
     standards: [
       {
-        title: "WCAG 2.2 Accessibility",
-        description: "We design and build to the current Web Content Accessibility Guidelines.",
+        title: "Works well on phones",
+        description: "We design for small screens first, then for computers.",
       },
       {
-        title: "Core Web Vitals 2026",
-        description: "Our benchmarks are set to the highest industry standards for speed, responsiveness, and visual stability.",
+        title: "Opens quickly",
+        description: "We keep pages light, so visitors on mobile data are not left waiting.",
       },
       {
-        title: "Sustainable Engineering",
-        description: "Reducing the carbon footprint of the web through efficient code and optimized assets.",
+        title: "Easy for everyone to use",
+        description: "Text you can read, buttons you can tap, and pages that follow the WCAG 2.2 guidelines for people with disabilities.",
       },
     ],
   },

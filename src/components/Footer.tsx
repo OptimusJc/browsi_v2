@@ -24,11 +24,6 @@ export default function Footer() {
               <h4 className="text-gray-500 font-bold text-sm uppercase tracking-widest mb-8">Explore</h4>
               <ul className="space-y-4 text-gray-300 font-medium">
                 <li><Link to="/" className="hover:text-primary transition-colors">Home</Link></li>
-                <li>
-                  <Link to="/work" className="flex items-center gap-2 hover:text-primary transition-colors">
-                    Work <span className="bg-primary text-background text-[10px] px-1.5 py-0.5 rounded-full font-black">NEW</span>
-                  </Link>
-                </li>
                 <li><Link to="/services" className="hover:text-primary transition-colors">Services</Link></li>
                 <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
                 <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>

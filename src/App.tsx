@@ -4,13 +4,12 @@
  */
 
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingBadge from './components/FloatingBadge';
 import Home from './pages/Home';
-import Work from './pages/Work';
 import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -48,7 +47,8 @@ function AnimatedRoutes() {
       <motion.div key={location.pathname} className="flex-grow">
         <Routes location={location}>
           <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
-          <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
+          {/* The gallery page was removed. Old links go to Services. */}
+          <Route path="/work" element={<Navigate to="/services" replace />} />
           <Route path="/services" element={<PageWrapper><Services /></PageWrapper>} />
           <Route path="/services/:id" element={<PageWrapper><ServiceDetail /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />

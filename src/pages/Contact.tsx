@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Send } from 'lucide-react';
 import { siteContent } from '@/src/data/content';
 
 export default function Contact() {
   const { cta, email, location, whatsapp } = siteContent.contact;
+  // Service pages link here with ?service=<id> so the right service is already selected.
+  const [params] = useSearchParams();
+  const chosen = siteContent.services.modules.find((s) => s.id === params.get('service'));
   const [opened, setOpened] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,7 +98,7 @@ export default function Contact() {
               
               <div className="space-y-2">
                 <label htmlFor="service" className="text-xs font-bold uppercase tracking-widest text-gray-500">Service Interest</label>
-                <select id="service" name="service" className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors appearance-none">
+                <select id="service" name="service" defaultValue={chosen?.title} className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors appearance-none">
                   {siteContent.services.modules.map((service) => (
                     <option key={service.id}>{service.title}</option>
                   ))}
