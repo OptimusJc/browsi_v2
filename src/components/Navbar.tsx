@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/src/lib/utils';
 import { Menu, X, Sun, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import Logo from './Logo';
 import SplitButton from './SplitButton';
 import { siteContent } from '@/src/data/content';
 
@@ -96,8 +97,8 @@ export default function Navbar() {
                 whileHover={{ scale: 1.02 }}
                 className="bg-white/5 border border-white/5 rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center whitespace-nowrap backdrop-blur-md hover:bg-white/10 transition-colors duration-500"
               >
-                <Link to="/" className="text-xl md:text-2xl font-extrabold tracking-tighter flex-shrink-0">
-                  Browsi<span className="text-primary">.</span>
+                <Link to="/" className="flex-shrink-0">
+                  <Logo className="h-7 md:h-9 w-auto" />
                 </Link>
               </motion.div>
             </motion.div>

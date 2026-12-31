@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
+import Logo from './Logo';
 import SplitButton from './SplitButton';
 import { siteContent } from '@/src/data/content';
 
@@ -50,7 +51,7 @@ export default function Footer() {
         {/* Brand & Mission (Integrated above the huge text) */}
         <div className="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
           <div className="max-w-md">
-            <div className="text-3xl font-black tracking-tighter mb-4">Browsi<span className="text-primary">.</span></div>
+            <Logo variant="stacked" className="w-56 h-auto mb-8" />
             <p className="text-neutral-400 font-medium leading-relaxed">
               We build websites, online stores and business systems for SMEs and corporates in Kenya.
             </p>
@@ -84,7 +85,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-wrap justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
           <div className="flex items-center gap-8">
-            <span className="text-foreground text-lg font-black tracking-tighter">Browsi</span>
+            <Logo variant="wordmark" className="h-4 w-auto" />
             <span>{`© ${new Date().getFullYear()} Browsi Agency`}</span>
           </div>
           <div className="flex items-center gap-8">
