@@ -6,7 +6,7 @@ import { siteContent } from '@/src/data/content';
 
 const sectionHeading = 'text-3xl md:text-5xl font-extrabold tracking-tighter mb-10';
 const contactRow = 'group flex items-center gap-4 rounded-2xl p-3 -mx-3 hover:bg-white/5 transition-colors';
-const contactIcon = 'w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0';
+const contactIcon = 'w-11 h-11 rounded-full bg-primary/10 text-accent flex items-center justify-center flex-shrink-0';
 
 export default function Contact() {
   const { headline, intro, email, location, whatsapp, nextSteps, faqs } = siteContent.contact;
@@ -21,7 +21,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5">
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1] mb-6">{headline}</h1>
-            <p className="text-xl text-gray-400 leading-relaxed mb-10">{intro}</p>
+            <p className="text-xl text-neutral-400 leading-relaxed mb-10">{intro}</p>
 
             <h2 className="text-lg font-bold mb-3">Or reach us directly</h2>
             <ul>
@@ -31,8 +31,8 @@ export default function Contact() {
                     <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className={contactRow}>
                       <span className={contactIcon}><MessageCircle className="w-5 h-5" /></span>
                       <span>
-                        <span className="block text-sm text-gray-400">WhatsApp</span>
-                        <span className="block text-lg font-bold group-hover:text-primary transition-colors">{phone}</span>
+                        <span className="block text-sm text-neutral-400">WhatsApp</span>
+                        <span className="block text-lg font-bold group-hover:text-accent transition-colors">{phone}</span>
                       </span>
                     </a>
                   </li>
@@ -40,8 +40,8 @@ export default function Contact() {
                     <a href={`tel:+${whatsapp}`} className={contactRow}>
                       <span className={contactIcon}><Phone className="w-5 h-5" /></span>
                       <span>
-                        <span className="block text-sm text-gray-400">Call</span>
-                        <span className="block text-lg font-bold group-hover:text-primary transition-colors">{phone}</span>
+                        <span className="block text-sm text-neutral-400">Call</span>
+                        <span className="block text-lg font-bold group-hover:text-accent transition-colors">{phone}</span>
                       </span>
                     </a>
                   </li>
@@ -51,13 +51,13 @@ export default function Contact() {
                 <a href={`mailto:${email}`} className={contactRow}>
                   <span className={contactIcon}><Mail className="w-5 h-5" /></span>
                   <span className="min-w-0">
-                    <span className="block text-sm text-gray-400">Email</span>
-                    <span className="block text-lg font-bold break-words group-hover:text-primary transition-colors">{email}</span>
+                    <span className="block text-sm text-neutral-400">Email</span>
+                    <span className="block text-lg font-bold break-words group-hover:text-accent transition-colors">{email}</span>
                   </span>
                 </a>
               </li>
             </ul>
-            <p className="text-gray-400 mt-6">We are based in {location}.</p>
+            <p className="text-neutral-400 mt-6">We are based in {location}.</p>
           </div>
 
           <div className="lg:col-span-7 bg-surface border border-white/5 rounded-3xl p-6 md:p-10">
@@ -70,9 +70,9 @@ export default function Contact() {
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {nextSteps.map((step, i) => (
               <li key={step.title} className="border-t border-white/20 pt-6">
-                <div className="text-primary font-bold mb-3">{i + 1}</div>
+                <div className="text-accent font-bold mb-3">{i + 1}</div>
                 <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{step.text}</p>
+                <p className="text-neutral-400 leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>

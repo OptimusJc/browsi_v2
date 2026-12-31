@@ -22,7 +22,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
       >
         <span className={cn(
           "text-xl md:text-2xl font-bold tracking-tight pr-8 transition-colors",
-          isOpen ? "text-primary" : "text-white"
+          isOpen ? "text-accent" : "text-foreground"
         )}>
           {question}
         </span>
@@ -32,7 +32,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
         )}>
           <ArrowUpRight className={cn(
             "w-5 h-5 transition-colors",
-            isOpen ? "text-background" : "text-white group-hover:text-primary"
+            isOpen ? "text-on-primary" : "text-foreground group-hover:text-accent"
           )} />
         </div>
       </button>
@@ -44,9 +44,9 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
           >
-            <div className="px-8 pb-8 text-gray-400 text-lg leading-relaxed">
+            <div className="px-8 pb-8 text-neutral-400 text-lg leading-relaxed">
               {answer.split('**').map((part, i) => 
-                i % 2 === 1 ? <strong key={i} className="text-primary">{part}</strong> : part
+                i % 2 === 1 ? <strong key={i} className="text-accent">{part}</strong> : part
               )}
             </div>
           </motion.div>

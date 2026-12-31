@@ -17,9 +17,12 @@
     }
   ],
   "colors": {
-    "primary": "#94FC2E",
-    "secondary": "#788D02",
-    "tertiary": "#A1A005",
+    "primary": "#D92546",
+    "secondary": "#D92353",
+    "accent": "#D97E96",
+    "tertiary": "#D98F8F",
+    "foreground": "#F2F2F2",
+    "on_primary": "#FFFFFF",
     "background": "#0A0A0A",
     "surface": "#1A1A1A",
     "surface_light": "#262626"

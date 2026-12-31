@@ -35,9 +35,9 @@ export default function SplitButton({ text, to, className, size = 'sm' }: SplitB
           mass: 0.8
         }}
         className={cn(
-          "relative z-10 rounded-full font-black bg-primary text-background whitespace-nowrap transition-shadow duration-300",
+          "relative z-10 rounded-full font-black bg-primary text-on-primary whitespace-nowrap transition-shadow duration-300",
           isLarge ? "px-8 py-4 text-lg" : "px-6 py-2.5 text-sm",
-          isHovered && "shadow-[0_10px_30px_rgba(148,252,46,0.3)]"
+          isHovered && "shadow-[0_10px_30px_rgba(217,37,70,0.3)]"
         )}
       >
         {text}
@@ -57,7 +57,7 @@ export default function SplitButton({ text, to, className, size = 'sm' }: SplitB
         className={cn(
           "rounded-full bg-primary flex items-center justify-center relative z-0 transition-shadow duration-300",
           isLarge ? "w-14 h-14" : "w-10 h-10",
-          isHovered && "shadow-[0_10px_30px_rgba(148,252,46,0.3)]"
+          isHovered && "shadow-[0_10px_30px_rgba(217,37,70,0.3)]"
         )}
       >
         <motion.div
@@ -70,7 +70,7 @@ export default function SplitButton({ text, to, className, size = 'sm' }: SplitB
             damping: 20 
           }}
         >
-          <ArrowUpRight className={cn(isLarge ? "w-6 h-6" : "w-4 h-4", "text-background")} />
+          <ArrowUpRight className={cn(isLarge ? "w-6 h-6" : "w-4 h-4", "text-on-primary")} />
         </motion.div>
         
         {/* The "Waist" effect - subtle overlay to create the pinch when joined */}

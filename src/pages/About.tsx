@@ -14,13 +14,13 @@ export default function About() {
     <div className="py-20 px-6">
       <div className="max-w-7xl mx-auto space-y-24 md:space-y-32">
         <header>
-          <h1 className="text-primary text-lg md:text-xl font-bold mb-6">About Browsi</h1>
+          <h1 className="text-accent text-lg md:text-xl font-bold mb-6">About Browsi</h1>
           <p className="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1] max-w-5xl mb-8">{headline}</p>
-          <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed mb-16">{intro}</p>
+          <p className="text-xl md:text-2xl text-neutral-400 max-w-3xl leading-relaxed mb-16">{intro}</p>
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-y border-white/10 py-8">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="text-gray-400 mb-1">{fact.label}</dt>
+                <dt className="text-neutral-400 mb-1">{fact.label}</dt>
                 <dd className="text-lg md:text-xl font-bold">{fact.value}</dd>
               </div>
             ))}
@@ -29,7 +29,7 @@ export default function About() {
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <h2 className="lg:col-span-5 text-4xl md:text-6xl font-extrabold tracking-tighter leading-[1]">{why.title}</h2>
-          <div className="lg:col-span-7 space-y-6 text-lg md:text-xl text-gray-300 leading-relaxed">
+          <div className="lg:col-span-7 space-y-6 text-lg md:text-xl text-neutral-300 leading-relaxed">
             {why.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -42,10 +42,10 @@ export default function About() {
             {audiences.map((audience) => (
               <div key={audience.title} className="glass-card md:p-10">
                 <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">{audience.title}</h3>
-                <p className="text-lg text-gray-400 leading-relaxed mb-8">{audience.text}</p>
+                <p className="text-lg text-neutral-400 leading-relaxed mb-8">{audience.text}</p>
                 <ul className="space-y-3">
                   {audience.examples.map((example) => (
-                    <li key={example} className="flex gap-3 text-gray-300">
+                    <li key={example} className="flex gap-3 text-neutral-300">
                       <CheckCircle2 className="text-primary w-5 h-5 flex-shrink-0 mt-0.5" />
                       {example}
                     </li>
@@ -62,7 +62,7 @@ export default function About() {
             {principles.map((principle) => (
               <li key={principle.title} className="border-t border-white/20 pt-6">
                 <h3 className="text-xl font-bold mb-2">{principle.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{principle.text}</p>
+                <p className="text-neutral-400 leading-relaxed">{principle.text}</p>
               </li>
             ))}
           </ul>
@@ -76,7 +76,7 @@ export default function About() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 className={`${sectionHeading} mb-6`}>What we can do for you</h2>
-            <p className="text-lg text-gray-400 leading-relaxed mb-8 max-w-md">
+            <p className="text-lg text-neutral-400 leading-relaxed mb-8 max-w-md">
               Not sure which one fits? Tell us the problem and we will suggest where to start.
             </p>
             <SplitButton text="Tell us what you need" to="/contact" size="lg" className="w-fit" />
@@ -89,8 +89,8 @@ export default function About() {
                   className="group flex items-center justify-between gap-6 rounded-2xl px-4 py-5 -mx-4 hover:bg-white/5 transition-colors"
                 >
                   <span>
-                    <span className="block text-xl font-bold mb-1 group-hover:text-primary transition-colors">{service.title}</span>
-                    <span className="block text-gray-400">{service.short}</span>
+                    <span className="block text-xl font-bold mb-1 group-hover:text-accent transition-colors">{service.title}</span>
+                    <span className="block text-neutral-400">{service.short}</span>
                   </span>
                   <ArrowRight className="w-5 h-5 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform" />
                 </Link>

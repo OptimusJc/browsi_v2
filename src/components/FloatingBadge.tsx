@@ -63,7 +63,7 @@ export default function FloatingBadge() {
                 d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
               />
             </defs>
-            <text className="text-[9px] font-black fill-primary uppercase tracking-widest">
+            <text className="text-[9px] font-black fill-accent uppercase tracking-widest">
               <textPath xlinkHref="#floatingCirclePath">
                 Let's talk websites • Let's talk branding • Let's talk SEO •
               </textPath>

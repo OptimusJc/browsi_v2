@@ -39,7 +39,7 @@ export default function Home() {
           <h1 className="text-[12vw] md:text-[8vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-[1] mb-8">
             {siteContent.home.hero.toUpperCase()}
           </h1>
-          <div className="flex items-center justify-center gap-4 text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gray-500">
+          <div className="flex items-center justify-center gap-4 text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-neutral-400">
             <span>Performance</span>
             <div className="w-2 h-2 rounded-full bg-primary" />
             <span>Intuition</span>
@@ -54,13 +54,13 @@ export default function Home() {
           transition={{ delay: 0.5, duration: 0.8 }}
           className="mt-16 max-w-3xl text-center"
         >
-          <p className="text-xl md:text-2xl text-gray-400 leading-relaxed mb-10">
+          <p className="text-xl md:text-2xl text-neutral-400 leading-relaxed mb-10">
             {siteContent.home.subHero}
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <Link
               to="/services"
-              className="group bg-primary text-background px-10 py-5 rounded-full text-lg font-bold flex items-center gap-3 hover:scale-105 transition-transform"
+              className="group bg-primary text-on-primary px-10 py-5 rounded-full text-lg font-bold flex items-center gap-3 hover:scale-105 transition-transform"
             >
               See our services
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -70,7 +70,7 @@ export default function Home() {
 
         {/* Background Accents */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-primary/5 blur-[120px] rounded-full" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-secondary/10 blur-[120px] rounded-full" />
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export default function Home() {
       {/* Capabilities Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-12">Our Capabilities</p>
+          <p className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-12">Our Capabilities</p>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
             {siteContent.services.modules.map((service) => (
               <Link 
@@ -88,7 +88,7 @@ export default function Home() {
                 to={`/services/${service.id}`}
                 className="group relative"
               >
-                <h3 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-gray-800 group-hover:text-white transition-all duration-500 cursor-pointer flex items-start gap-4">
+                <h3 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-neutral-500 group-hover:text-foreground transition-all duration-500 cursor-pointer flex items-start gap-4">
                   {service.title}
                   <ArrowUpRight className="w-8 h-8 md:w-12 md:h-12 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 group-hover:-translate-y-2 transition-all duration-500 text-primary" />
                 </h3>
@@ -117,11 +117,11 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-foreground">
                     Ready to start browsing your future?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-background stroke-[3]" />
+                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
                   </div>
                 </div>
               ))}
@@ -139,11 +139,11 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[8vw] font-medium tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-medium tracking-tighter text-foreground">
                     Ready to start browsing your future?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-background stroke-[3]" />
+                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
                   </div>
                 </div>
               ))}
@@ -163,11 +163,11 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-foreground">
                     Let's talk.
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-background stroke-[3]" />
+                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
                   </div>
                 </div>
               ))}
@@ -185,11 +185,11 @@ export default function Home() {
             >
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
-                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-white">
+                  <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-foreground">
                     Let's talk.
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-background stroke-[3]" />
+                    <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
                   </div>
                 </div>
               ))}
@@ -205,7 +205,7 @@ export default function Home() {
             {/* Header Content */}
             <div className="lg:w-1/3 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-sm font-bold text-white mb-6">
+                <div className="flex items-center gap-2 text-sm font-bold text-foreground mb-6">
                   <div className="w-1.5 h-1.5 rounded-full bg-white" />
                   Blog
                 </div>
@@ -226,13 +226,13 @@ export default function Home() {
                   onClick={() => scroll('left')}
                   className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
                 >
-                  <ArrowLeft className="w-5 h-5 text-white" />
+                  <ArrowLeft className="w-5 h-5 text-foreground" />
                 </button>
                 <button 
                   onClick={() => scroll('right')}
                   className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
                 >
-                  <ArrowRight className="w-5 h-5 text-white" />
+                  <ArrowRight className="w-5 h-5 text-foreground" />
                 </button>
               </div>
             </div>
@@ -262,14 +262,14 @@ export default function Home() {
                         />
                       </div>
                       <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-sm text-gray-400 font-medium">
+                        <div className="flex items-center gap-2 text-sm text-neutral-400 font-medium">
                           <div className="w-1 h-1 rounded-full bg-primary" />
                           {post.readTime}
                         </div>
-                        <h3 className="text-3xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">
+                        <h3 className="text-3xl font-bold tracking-tight leading-tight group-hover:text-accent transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-gray-400 line-clamp-2 text-lg">
+                        <p className="text-neutral-400 line-clamp-2 text-lg">
                           {post.excerpt}
                         </p>
                       </div>
