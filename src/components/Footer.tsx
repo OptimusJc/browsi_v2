@@ -55,11 +55,11 @@ export default function Footer() {
               We build websites, online stores and business systems for SMEs and corporates in Kenya.
             </p>
             <div className="flex items-center justify-start pt-8 gap-2 text-xs font-bold tracking-[0.3em] uppercase text-neutral-400">
-              <span>Websites</span>
+              <span>Performance</span>
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span>Stores</span>
+              <span>Intuition</span>
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span>Systems</span>
+              <span>Impact</span>
             </div>
           </div>
           <div className="flex flex-col gap-4 lg:items-end text-neutral-400 text-sm font-medium">
