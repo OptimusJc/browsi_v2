@@ -1,11 +1,5 @@
 import { motion } from 'motion/react';
 
-const team = [
-  { name: 'Julian Browsi', role: 'Founder / CD', image: 'https://picsum.photos/seed/julian/400/500' },
-  { name: 'Elena Vance', role: 'Design Lead', image: 'https://picsum.photos/seed/elena/400/500' },
-  { name: 'Marcus Thorne', role: 'Tech Lead', image: 'https://picsum.photos/seed/marcus/400/500' },
-];
-
 export default function About() {
   return (
     <div className="py-20 px-6">
@@ -44,33 +38,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Measurable Impact Bar */}
-        <section className="py-24 border-y border-white/5 mb-40">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8">
-            <div className="space-y-4">
-              <p className="text-7xl md:text-8xl font-extrabold text-white tracking-tighter">2021</p>
-              <div>
-                <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Established</p>
-                <p className="text-gray-400 font-medium">5 years of focused SME growth.</p>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <p className="text-7xl md:text-8xl font-extrabold text-white tracking-tighter">20+</p>
-              <div>
-                <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Launches</p>
-                <p className="text-gray-400 font-medium">Proven delivery across Automotive, Education, and Retail.</p>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <p className="text-7xl md:text-8xl font-extrabold text-white tracking-tighter">95+</p>
-              <div>
-                <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Core Web Vitals</p>
-                <p className="text-gray-400 font-medium">100% of our projects are optimized for maximum browsing performance.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Philosophy Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-40 items-center">
           <div className="relative aspect-square rounded-[3rem] overflow-hidden bg-surface">
@@ -105,31 +72,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Team Section - Simplified */}
-        <section className="mb-20">
-          <div className="flex justify-between items-end mb-20">
-            <div>
-              <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter">The Collective.</h2>
-              <p className="text-gray-400 mt-4 text-xl">A global team of engineers and designers.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {team.map((member) => (
-              <div key={member.name} className="group">
-                <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-surface mb-6">
-                  <img 
-                    src={member.image} 
-                    alt={member.name} 
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <h3 className="text-2xl font-bold">{member.name}</h3>
-                <p className="text-primary text-xs font-bold uppercase tracking-widest mt-2">{member.role}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   );

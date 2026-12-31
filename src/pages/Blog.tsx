@@ -91,26 +91,6 @@ export default function Blog() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20">
           {remainingPosts.map((post, index) => (
             <React.Fragment key={post.slug}>
-              {/* Newsletter Bar Interstitial */}
-              {index === 2 && (
-                <div className="col-span-full py-20 px-12 bg-primary rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-12 my-12">
-                  <div className="max-w-md">
-                    <h3 className="text-3xl md:text-4xl font-extrabold text-background tracking-tighter mb-4">Stay Informed.</h3>
-                    <p className="text-background/80 font-medium">Get the latest insights on 2026 digital trends delivered to your inbox.</p>
-                  </div>
-                  <div className="flex-grow max-w-md w-full relative">
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      className="w-full bg-background/10 border border-background/20 rounded-full py-5 px-8 text-background placeholder:text-background/50 focus:outline-none focus:border-background/50"
-                    />
-                    <button className="absolute right-2 top-2 bottom-2 bg-background text-primary px-6 rounded-full font-bold hover:scale-105 transition-transform">
-                      Join
-                    </button>
-                  </div>
-                </div>
-              )}
-
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
