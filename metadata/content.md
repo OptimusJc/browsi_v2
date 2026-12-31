@@ -7,13 +7,11 @@
 ## Services
 The text for the services pages is in `src/data/services.ts`.
 
-## About: Why Browsi?
-At Browsi, we believe a website should be as natural to use as breathing. Our philosophy is rooted in the idea that technology should disappear, leaving only a seamless connection between a brand and its audience. We engineer intuition.
+## About
+The text for the About page is in `src/data/about.ts`.
 
 ## Contact
-- **CTA:** Ready to start browsing your future? Let’s talk.
-- **Email:** hello@browsi.agency
-- **Location:** Digital First, Global Reach.
+The contact details, form options and questions are in `src/data/content.ts`.
 
 ## Tech Partners
 - [Vercel](https://vercel.com) - Deployment & Edge Infrastructure

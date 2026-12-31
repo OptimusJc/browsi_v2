@@ -1,77 +1,103 @@
-import { motion } from 'motion/react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import ProjectList from '@/src/components/ProjectList';
+import SplitButton from '@/src/components/SplitButton';
+import { siteContent } from '@/src/data/content';
+import projects from '@/src/data/projects.json';
+
+const sectionHeading = 'text-3xl md:text-5xl font-extrabold tracking-tighter';
 
 export default function About() {
+  const { headline, intro, facts, why, audiences, principles } = siteContent.about;
+
   return (
     <div className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
-        <header className="mb-32">
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6"
-          >
-            Established 2021
-          </motion.p>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-[10vw] md:text-[7vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-[0.9] max-w-5xl"
-          >
-            ENGINEERING HIGH-PERFORMANCE DIGITAL PRODUCTS SINCE 2021.
-          </motion.h1>
+      <div className="max-w-7xl mx-auto space-y-24 md:space-y-32">
+        <header>
+          <h1 className="text-primary text-lg md:text-xl font-bold mb-6">About Browsi</h1>
+          <p className="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1] max-w-5xl mb-8">{headline}</p>
+          <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed mb-16">{intro}</p>
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-y border-white/10 py-8">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-gray-400 mb-1">{fact.label}</dt>
+                <dd className="text-lg md:text-xl font-bold">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </header>
 
-        {/* SME Focus Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-40">
-          <div className="lg:col-span-5">
-            <h2 className="text-primary text-xs font-bold uppercase tracking-widest mb-6">The SME Focus</h2>
-            <p className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
-              We specialize in scaling Small and Medium Enterprises (SMEs) through custom architecture.
-            </p>
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 className="lg:col-span-5 text-4xl md:text-6xl font-extrabold tracking-tighter leading-[1]">{why.title}</h2>
+          <div className="lg:col-span-7 space-y-6 text-lg md:text-xl text-gray-300 leading-relaxed">
+            {why.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-          <div className="lg:col-span-7 flex flex-col justify-end">
-            <p className="text-xl md:text-2xl text-gray-400 leading-relaxed">
-              We don't use templates. We build the high-performance foundations your business needs to grow. Every line of code is written with scalability and speed as the primary objectives.
-            </p>
-          </div>
-        </div>
+        </section>
 
-        {/* Philosophy Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-40 items-center">
-          <div className="relative aspect-square rounded-[3rem] overflow-hidden bg-surface">
-            <img 
-              src="https://picsum.photos/seed/invisible/1000/1000" 
-              alt="Invisible Tech" 
-              className="w-full h-full object-cover grayscale"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-primary text-xs font-bold uppercase tracking-widest mb-6">The Browsi Philosophy</h2>
-              <h3 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] mb-8">
-                Browsing should be <span className="text-primary italic">effortless.</span>
-              </h3>
-              <p className="text-2xl text-gray-400 leading-relaxed">
-                That's why we build <span className="text-white font-bold">Invisible Tech</span>—code that works so well you don't notice it. We remove the friction between your brand and your users.
-              </p>
-            </div>
-            
-            <div className="pt-8">
-              <div className="flex items-center gap-4 p-8 bg-surface rounded-3xl border border-white/5">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <div className="w-3 h-3 rounded-full bg-primary" />
-                </div>
-                <p className="text-sm text-gray-400 leading-relaxed">
-                  "Speed is not a feature; it is a requirement for modern survival."
-                </p>
+        <section>
+          <h2 className={`${sectionHeading} mb-10`}>Who we work with</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {audiences.map((audience) => (
+              <div key={audience.title} className="glass-card md:p-10">
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">{audience.title}</h3>
+                <p className="text-lg text-gray-400 leading-relaxed mb-8">{audience.text}</p>
+                <ul className="space-y-3">
+                  {audience.examples.map((example) => (
+                    <li key={example} className="flex gap-3 text-gray-300">
+                      <CheckCircle2 className="text-primary w-5 h-5 flex-shrink-0 mt-0.5" />
+                      {example}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
 
+        <section>
+          <h2 className={`${sectionHeading} mb-10`}>What you can expect from us</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+            {principles.map((principle) => (
+              <li key={principle.title} className="border-t border-white/20 pt-6">
+                <h3 className="text-xl font-bold mb-2">{principle.title}</h3>
+                <p className="text-gray-400 leading-relaxed">{principle.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className={`${sectionHeading} mb-10`}>Work we have done</h2>
+          <ProjectList projects={projects} />
+        </section>
+
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5">
+            <h2 className={`${sectionHeading} mb-6`}>What we can do for you</h2>
+            <p className="text-lg text-gray-400 leading-relaxed mb-8 max-w-md">
+              Not sure which one fits? Tell us the problem and we will suggest where to start.
+            </p>
+            <SplitButton text="Tell us what you need" to="/contact" size="lg" className="w-fit" />
+          </div>
+          <ul className="lg:col-span-7">
+            {siteContent.services.modules.map((service) => (
+              <li key={service.id}>
+                <Link
+                  to={`/services/${service.id}`}
+                  className="group flex items-center justify-between gap-6 rounded-2xl px-4 py-5 -mx-4 hover:bg-white/5 transition-colors"
+                >
+                  <span>
+                    <span className="block text-xl font-bold mb-1 group-hover:text-primary transition-colors">{service.title}</span>
+                    <span className="block text-gray-400">{service.short}</span>
+                  </span>
+                  <ArrowRight className="w-5 h-5 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );

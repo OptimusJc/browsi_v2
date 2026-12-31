@@ -1,8 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
 import { siteContent } from '@/src/data/content';
 import projects from '@/src/data/projects.json';
-import { CheckCircle2, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, ArrowLeft } from 'lucide-react';
 import { Accordion } from '@/src/components/Accordion';
+import ProjectList from '@/src/components/ProjectList';
 import SplitButton from '@/src/components/SplitButton';
 
 const sectionHeading = 'text-3xl md:text-5xl font-extrabold tracking-tighter mb-10';
@@ -84,24 +85,7 @@ export default function ServiceDetail() {
         {pastWork.length > 0 && (
           <section>
             <h2 className={sectionHeading}>Work we have done</h2>
-            <ul className="border-b border-white/10">
-              {pastWork.map((project) => (
-                <li key={project.name} className="border-t border-white/10">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_2fr_auto] gap-x-8 gap-y-2 items-center py-6"
-                  >
-                    <span className="text-xl font-bold group-hover:text-primary transition-colors">{project.name}</span>
-                    <span className="text-gray-400 leading-relaxed row-start-2 col-span-2 md:row-start-1 md:col-span-1 md:col-start-2">
-                      {project.description}
-                    </span>
-                    <ArrowUpRight className="w-5 h-5 text-primary row-start-1 col-start-2 md:col-start-3" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ProjectList projects={pastWork} />
           </section>
         )}
 

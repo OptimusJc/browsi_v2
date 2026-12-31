@@ -1,10 +1,12 @@
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import React, { useState, useEffect } from "react";
+import { useLocation } from 'react-router-dom';
 
 export default function FloatingBadge() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
   const { scrollY } = useScroll();
+  const { pathname } = useLocation();
 
   // Show badge after 600px of scroll
   useEffect(() => {
@@ -32,6 +34,9 @@ export default function FloatingBadge() {
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  // On the contact page the badge would sit on top of the form.
+  if (pathname === '/contact') return null;
 
   return (
     <motion.div

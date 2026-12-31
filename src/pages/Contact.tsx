@@ -1,134 +1,89 @@
-import React, { useState } from 'react';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { Send } from 'lucide-react';
+import { Accordion } from '@/src/components/Accordion';
+import ContactForm from '@/src/components/ContactForm';
 import { siteContent } from '@/src/data/content';
 
+const sectionHeading = 'text-3xl md:text-5xl font-extrabold tracking-tighter mb-10';
+const contactRow = 'group flex items-center gap-4 rounded-2xl p-3 -mx-3 hover:bg-white/5 transition-colors';
+const contactIcon = 'w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0';
+
 export default function Contact() {
-  const { cta, email, location, whatsapp } = siteContent.contact;
+  const { headline, intro, email, location, whatsapp, nextSteps, faqs } = siteContent.contact;
   // Service pages link here with ?service=<id> so the right service is already selected.
   const [params] = useSearchParams();
-  const chosen = siteContent.services.modules.find((s) => s.id === params.get('service'));
-  const [opened, setOpened] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const message = [
-      `Name: ${data.get('name')}`,
-      `Email: ${data.get('email')}`,
-      `Service: ${data.get('service')}`,
-      '',
-      `${data.get('details')}`,
-    ].join('\n');
-
-    if (whatsapp) {
-      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    } else {
-      const subject = `Website enquiry: ${data.get('service')}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, '\r\n'))}`;
-    }
-    setOpened(true);
-  };
+  const service = params.get('service') ?? '';
+  const phone = whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1 $2 $3 $4');
 
   return (
     <div className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <header className="mb-32">
-          <p className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6">Get in Touch</p>
-          <h1 className="text-[12vw] md:text-[8vw] 2xl:text-[6vw] font-extrabold tracking-tighter leading-none">
-            {cta.toUpperCase()}
-          </h1>
-        </header>
+      <div className="max-w-7xl mx-auto space-y-24 md:space-y-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1] mb-6">{headline}</h1>
+            <p className="text-xl text-gray-400 leading-relaxed mb-10">{intro}</p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          <div className="space-y-12">
-            <p className="text-2xl text-gray-400 leading-relaxed">
-              Whether you're starting a new venture or looking to transform an existing one, 
-              we're ready to engineer your intuitive digital future.
-            </p>
-            
-            <div className="space-y-8">
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Email Us</h4>
-                <a href={`mailto:${email}`} className="text-xl sm:text-3xl font-bold break-words hover:text-primary transition-colors">{email}</a>
-              </div>
+            <h2 className="text-lg font-bold mb-3">Or reach us directly</h2>
+            <ul>
               {whatsapp && (
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Call or WhatsApp</h4>
-                  <a href={`tel:+${whatsapp}`} className="text-3xl font-bold hover:text-primary transition-colors">{whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1 $2 $3 $4')}</a>
-                </div>
+                <>
+                  <li>
+                    <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className={contactRow}>
+                      <span className={contactIcon}><MessageCircle className="w-5 h-5" /></span>
+                      <span>
+                        <span className="block text-sm text-gray-400">WhatsApp</span>
+                        <span className="block text-lg font-bold group-hover:text-primary transition-colors">{phone}</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`tel:+${whatsapp}`} className={contactRow}>
+                      <span className={contactIcon}><Phone className="w-5 h-5" /></span>
+                      <span>
+                        <span className="block text-sm text-gray-400">Call</span>
+                        <span className="block text-lg font-bold group-hover:text-primary transition-colors">{phone}</span>
+                      </span>
+                    </a>
+                  </li>
+                </>
               )}
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Based In</h4>
-                <p className="text-xl font-medium text-gray-300">
-                  {location}
-                </p>
-              </div>
-            </div>
+              <li>
+                <a href={`mailto:${email}`} className={contactRow}>
+                  <span className={contactIcon}><Mail className="w-5 h-5" /></span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-gray-400">Email</span>
+                    <span className="block text-lg font-bold break-words group-hover:text-primary transition-colors">{email}</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p className="text-gray-400 mt-6">We are based in {location}.</p>
           </div>
 
-          <div className="glass-card">
-            <form className="space-y-8" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-xs font-bold uppercase tracking-widest text-gray-500">Full Name</label>
-                  <input 
-                    type="text"
-                    id="name"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder="John Doe"
-                    className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-gray-500">Email Address</label>
-                  <input 
-                    type="email"
-                    id="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    placeholder="john@example.com"
-                    className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors"
-                  />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="service" className="text-xs font-bold uppercase tracking-widest text-gray-500">Service Interest</label>
-                <select id="service" name="service" defaultValue={chosen?.title} className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors appearance-none">
-                  {siteContent.services.modules.map((service) => (
-                    <option key={service.id}>{service.title}</option>
-                  ))}
-                  <option>Not sure yet</option>
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="details" className="text-xs font-bold uppercase tracking-widest text-gray-500">Project Details</label>
-                <textarea
-                  id="details"
-                  name="details"
-                  required
-                  rows={5}
-                  placeholder="Tell us about your project..."
-                  className="w-full bg-surface-light border border-white/5 rounded-2xl px-6 py-4 focus:outline-none focus:border-primary transition-colors resize-none"
-                />
-              </div>
-
-              <button type="submit" className="w-full bg-primary text-background py-6 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform">
-                {whatsapp ? 'Send on WhatsApp' : 'Send by Email'}
-                <Send className="w-5 h-5" />
-              </button>
-              <p role="status" className="text-sm text-gray-400 text-center">
-                {opened && `Your message is ready in ${whatsapp ? 'WhatsApp' : 'your email app'}. Press send there to reach us. `}
-                {opened && <>Nothing opened? Email <a href={`mailto:${email}`} className="text-primary">{email}</a>.</>}
-              </p>
-            </form>
+          <div className="lg:col-span-7 bg-surface border border-white/5 rounded-3xl p-6 md:p-10">
+            <ContactForm key={service} initialService={service} />
           </div>
         </div>
+
+        <section>
+          <h2 className={sectionHeading}>What happens next</h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {nextSteps.map((step, i) => (
+              <li key={step.title} className="border-t border-white/20 pt-6">
+                <div className="text-primary font-bold mb-3">{i + 1}</div>
+                <h3 className="text-xl font-bold mb-2">{step.title}</h3>
+                <p className="text-gray-400 leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-x-16">
+          <h2 className={`${sectionHeading} lg:col-span-5`}>Before you write</h2>
+          <div className="lg:col-span-7">
+            <Accordion items={faqs} />
+          </div>
+        </section>
       </div>
     </div>
   );
