@@ -31,7 +31,7 @@ export const siteContent = {
   blog: {
     // Address of the WordPress site that holds the articles, such as "https://cms.example.com".
     // If left empty, the sample articles in posts.json are shown.
-    wordpressUrl: "",
+    wordpressUrl: "https://cms.browsidigital.co.ke",
   },
   contact: {
     headline: "Tell us what you need.",
