@@ -56,3 +56,31 @@
     background: rgba(217, 37, 70, 0.3);
   }
 }
+
+/* Article text from WordPress, which arrives as plain HTML */
+@layer components {
+  .article-body {
+    @apply text-lg text-neutral-400 leading-loose wrap-anywhere;
+
+    > * + * { @apply mt-8; }
+    h2, h3, h4 { @apply text-foreground font-bold tracking-tight leading-tight; }
+    h2 { @apply text-3xl md:text-4xl mt-16; }
+    h3 { @apply text-2xl md:text-3xl mt-12; }
+    h4 { @apply text-xl mt-10; }
+    a { @apply text-accent underline underline-offset-4 hover:text-foreground; }
+    strong { @apply text-foreground; }
+    ul { @apply list-disc pl-6 space-y-2; }
+    ol { @apply list-decimal pl-6 space-y-2; }
+    blockquote { @apply border-l-4 border-tertiary pl-6 italic text-neutral-300; }
+    img { @apply h-auto max-w-full rounded-3xl; }
+    figcaption { @apply mt-3 text-sm; }
+    iframe { @apply w-full h-auto aspect-video rounded-3xl; }
+    pre { @apply overflow-x-auto rounded-2xl bg-surface p-6 text-sm; }
+    :not(pre) > code { @apply rounded bg-surface px-1.5 py-0.5 text-base; }
+    table { @apply block w-full overflow-x-auto text-base; }
+    th, td { @apply border border-white/10 px-4 py-2 text-left; }
+    hr { @apply border-white/10; }
+    .wp-block-gallery { @apply grid grid-cols-2 gap-4; }
+    .wp-block-columns { @apply grid gap-8 md:grid-flow-col md:auto-cols-fr; }
+  }
+}

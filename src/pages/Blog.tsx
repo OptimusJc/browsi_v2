@@ -1,20 +1,51 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Search, Mail } from 'lucide-react';
-import posts from '@/src/data/posts.json';
-
-const categories = ['All', 'Development', 'Design', 'Digital Strategy', 'AI Trends'];
+import { ArrowRight } from 'lucide-react';
+import PostImage from '@/src/components/PostImage';
+import { getCategories, getPosts, type Category, type Post } from '@/src/lib/blog';
 
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [categories, setCategories] = useState<Category[]>([]);
+  // undefined shows every category
+  const [activeCategory, setActiveCategory] = useState<number>();
+  const [page, setPage] = useState(1);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [hasMore, setHasMore] = useState(false);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [attempt, setAttempt] = useState(0);
 
-  const filteredPosts = activeCategory === 'All' 
-    ? posts 
-    : posts.filter(post => post.category === activeCategory);
+  useEffect(() => {
+    // The filter is optional, so the articles still show if this fails.
+    getCategories().then(setCategories).catch(() => {});
+  }, []);
 
-  const featuredPost = posts[0];
-  const remainingPosts = filteredPosts.filter(p => p.slug !== featuredPost.slug);
+  useEffect(() => {
+    let current = true;
+    setStatus('loading');
+    getPosts(page, activeCategory)
+      .then((result) => {
+        if (!current) return;
+        setPosts((previous) => (page === 1 ? result.posts : [...previous, ...result.posts]));
+        setHasMore(result.hasMore);
+        setStatus('ready');
+      })
+      .catch(() => current && setStatus('error'));
+    return () => {
+      current = false;
+    };
+  }, [page, activeCategory, attempt]);
+
+  const selectCategory = (id?: number) => {
+    if (id === activeCategory) return;
+    setActiveCategory(id);
+    setPage(1);
+    setPosts([]);
+    setHasMore(false);
+  };
+
+  const featuredPost = activeCategory === undefined ? posts[0] : undefined;
+  const remainingPosts = featuredPost ? posts.slice(1) : posts;
 
   return (
     <div className="py-20 px-6">
@@ -39,33 +70,29 @@ export default function Blog() {
           
           {/* Category Filter */}
           <div className="flex flex-wrap gap-4 items-center border-y border-white/5 py-8">
-            {categories.map((cat) => (
+            {[{ id: undefined, name: 'All' }, ...categories].map((cat) => (
               <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
+                key={cat.id ?? 'all'}
+                onClick={() => selectCategory(cat.id)}
+                aria-pressed={activeCategory === cat.id}
                 className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
-                  activeCategory === cat 
+                  activeCategory === cat.id
                     ? 'bg-primary text-on-primary' 
                     : 'bg-surface text-neutral-400 hover:text-foreground'
                 }`}
               >
-                {cat}
+                {cat.name}
               </button>
             ))}
           </div>
         </header>
 
         {/* Featured Post */}
-        {activeCategory === 'All' && (
+        {featuredPost && (
           <section className="mb-32">
             <Link to={`/blog/${featuredPost.slug}`} className="group grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="relative aspect-[16/9] lg:aspect-square rounded-[3rem] overflow-hidden bg-surface">
-                <img 
-                  src={featuredPost.image} 
-                  alt={featuredPost.title}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
+                <PostImage post={featuredPost} className="grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105" />
               </div>
               <div className="space-y-8">
                 <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-accent">
@@ -100,12 +127,7 @@ export default function Blog() {
               >
                 <Link to={`/blog/${post.slug}`} className="group block">
                   <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden bg-surface mb-8">
-                    <img 
-                      src={post.image} 
-                      alt={post.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                    />
+                    <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                   </div>
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
@@ -124,6 +146,31 @@ export default function Blog() {
               </motion.div>
             </React.Fragment>
           ))}
+        </div>
+
+        {/* Loading, empty and error messages */}
+        <div className="mt-20 text-center text-lg text-neutral-400" aria-live="polite">
+          {status === 'loading' && <p>Loading articles…</p>}
+          {status === 'ready' && posts.length === 0 && <p>No articles here yet. Please check back soon.</p>}
+          {status === 'error' && (
+            <>
+              <p className="mb-6">The articles could not be loaded.</p>
+              <button
+                onClick={() => setAttempt((n) => n + 1)}
+                className="bg-primary text-on-primary px-8 py-3 rounded-full font-bold"
+              >
+                Try again
+              </button>
+            </>
+          )}
+          {status === 'ready' && hasMore && (
+            <button
+              onClick={() => setPage((n) => n + 1)}
+              className="bg-surface text-foreground px-8 py-3 rounded-full font-bold hover:bg-surface-light transition-colors"
+            >
+              Load more articles
+            </button>
+          )}
         </div>
       </div>
     </div>

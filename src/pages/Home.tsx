@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -6,10 +6,19 @@ import WhoWeAre from '@/src/components/WhoWeAre';
 import SplitButton from '@/src/components/SplitButton';
 
 import { siteContent } from '@/src/data/content';
-import posts from '@/src/data/posts.json';
+import PostImage from '@/src/components/PostImage';
+import { getPosts, type Post } from '@/src/lib/blog';
 
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    // The blog section stays hidden if there are no articles or they fail to load.
+    getPosts()
+      .then((result) => setPosts(result.posts.slice(0, 6)))
+      .catch(() => {});
+  }, []);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -200,7 +209,7 @@ export default function Home() {
       </Link>
 
       {/* Blog Section */}
-      <section className="py-20 px-6 bg-background overflow-hidden">
+      {posts.length > 0 && <section className="py-20 px-6 bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
             {/* Header Content */}
@@ -255,12 +264,7 @@ export default function Home() {
                   >
                     <Link to={`/blog/${post.slug}`} className="block">
                       <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden mb-8">
-                        <img 
-                          src={post.image} 
-                          alt={post.title}
-                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                          referrerPolicy="no-referrer"
-                        />
+                        <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                       </div>
                       <div className="space-y-4">
                         <div className="flex items-center gap-2 text-sm text-neutral-400 font-medium">
@@ -281,7 +285,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

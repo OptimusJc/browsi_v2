@@ -1,12 +1,28 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { ArrowLeft, ArrowRight, Clock, Calendar, Tag } from 'lucide-react';
-import posts from '@/src/data/posts.json';
+import PostImage from '@/src/components/PostImage';
+import { getPost, type Post } from '@/src/lib/blog';
 
 export default function BlogPost() {
-  const { slug } = useParams();
-  const post = posts.find(p => p.slug === slug);
+  const { slug = '' } = useParams();
+  // undefined while loading, null when no article has this address
+  const [post, setPost] = useState<Post | null>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    setPost(undefined);
+    setFailed(false);
+    getPost(slug)
+      .then((result) => current && setPost(result))
+      .catch(() => current && setFailed(true));
+    return () => {
+      current = false;
+    };
+  }, [slug, attempt]);
   
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -15,7 +31,27 @@ export default function BlogPost() {
     restDelta: 0.001
   });
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (post === null) return <Navigate to="/blog" replace />;
+
+  if (!post) {
+    return (
+      <div className="min-h-screen py-40 px-6 text-center text-lg text-neutral-400" aria-live="polite">
+        {failed ? (
+          <>
+            <p className="mb-6">This article could not be loaded.</p>
+            <button
+              onClick={() => setAttempt((n) => n + 1)}
+              className="bg-primary text-on-primary px-8 py-3 rounded-full font-bold"
+            >
+              Try again
+            </button>
+          </>
+        ) : (
+          <p>Loading article…</p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -33,7 +69,7 @@ export default function BlogPost() {
           "headline": post.title,
           "description": post.excerpt,
           "image": post.image,
-          "datePublished": post.date,
+          "datePublished": post.isoDate,
           "author": {
             "@type": "Organization",
             "name": "Browsi"
@@ -59,26 +95,20 @@ export default function BlogPost() {
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] mb-12">
               {post.title}
             </h1>
-            <div className="relative aspect-[21/9] rounded-[3rem] overflow-hidden bg-surface">
-              <img 
-                src={post.image} 
-                alt={post.title}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
+            {post.image && (
+              <div className="relative aspect-[21/9] rounded-[3rem] overflow-hidden bg-surface">
+                <PostImage post={post} className="" />
+              </div>
+            )}
           </header>
 
           {/* Content */}
-          <article className="prose prose-invert prose-xl max-w-none mb-32">
+          <article className="mb-32">
             <p className="text-2xl text-neutral-300 font-medium leading-relaxed mb-12 italic border-l-4 border-tertiary pl-8">
               {post.excerpt}
             </p>
-            <div className="text-neutral-400 leading-loose space-y-8">
-              {post.content.split('\n\n').map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
+            {/* Sanitized in src/lib/blog.ts */}
+            <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
           </article>
 
           {/* Browsi Touchpoint CTA */}
