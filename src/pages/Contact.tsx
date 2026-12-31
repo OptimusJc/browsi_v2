@@ -51,7 +51,7 @@ export default function Contact() {
               {whatsapp && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Call or WhatsApp</h4>
-                  <a href={`tel:+${whatsapp}`} className="text-3xl font-bold hover:text-primary transition-colors">+{whatsapp}</a>
+                  <a href={`tel:+${whatsapp}`} className="text-3xl font-bold hover:text-primary transition-colors">{whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/, '+$1 $2 $3 $4')}</a>
                 </div>
               )}
               <div>

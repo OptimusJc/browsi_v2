@@ -70,10 +70,10 @@ export const siteContent = {
   },
   contact: {
     cta: "Ready to start browsing your future? Let’s talk.",
-    email: "hello@browsidigital.com",
+    email: "hello@browsidigital.co.ke",
     location: "Nairobi, Kenya",
-    // Enquiry number in international format, digits only, e.g. "2547XXXXXXXX".
-    // While empty, the phone number stays hidden and the contact form uses email only.
-    whatsapp: "",
+    // Enquiry number in international format, digits only, no plus sign.
+    // If left empty, the phone number stays hidden and the contact form uses email only.
+    whatsapp: "254716937322",
   },
 };
