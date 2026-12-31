@@ -103,10 +103,27 @@ function repeatsOpening(excerpt: string, html: string) {
   return plain(toText(html)).startsWith(plain(excerpt.replace(/\[…\]$/, '')));
 }
 
+/**
+ * The article page shows the featured image above the text, so it is dropped
+ * from the text if the article also opens with it.
+ */
+function withoutOpeningImage(html: string, imageId: number) {
+  const { body } = new DOMParser().parseFromString(html, 'text/html');
+  const first = body.firstElementChild;
+  // WordPress marks each image it inserts with its id. An image with a caption is kept.
+  if (!first?.querySelector(`img.wp-image-${imageId}`) || toText(first.innerHTML)) return html;
+  first.remove();
+  return body.innerHTML;
+}
+
 function fromWordPress(item: any): Post {
   const media = item._embedded?.['wp:featuredmedia']?.[0];
   const terms = (item._embedded?.['wp:term'] ?? []).flat();
   const category = terms.find((term: any) => term.taxonomy === 'category');
+  const image = media?.media_details?.sizes?.large?.source_url ?? media?.source_url;
+  const content = image
+    ? withoutOpeningImage(item.content.rendered, item.featured_media)
+    : item.content.rendered;
   const title = toText(item.title.rendered);
   const excerpt = toText(item.excerpt.rendered);
   return {
@@ -119,11 +136,11 @@ function fromWordPress(item: any): Post {
       day: 'numeric',
     }),
     isoDate: item.date,
-    readTime: readTime(item.content.rendered),
+    readTime: readTime(content),
     excerpt: excerpt.replace(/ ?\[…\]$/, '…'),
-    hasOwnExcerpt: !repeatsOpening(excerpt, item.content.rendered),
-    html: sanitize(item.content.rendered),
-    image: media?.media_details?.sizes?.large?.source_url ?? media?.source_url,
+    hasOwnExcerpt: !repeatsOpening(excerpt, content),
+    html: sanitize(content),
+    image,
     imageAlt: media?.alt_text || title,
   };
 }
@@ -145,7 +162,7 @@ const sampleCategories: Category[] = [...new Set(samples.map((post) => post.cate
 
 const postParams = {
   _embed: 'wp:featuredmedia,wp:term',
-  _fields: 'slug,date,title,excerpt,content,_links,_embedded',
+  _fields: 'slug,date,title,excerpt,content,featured_media,_links,_embedded',
 };
 
 export async function getPosts(page = 1, categoryId?: number): Promise<PostPage> {
