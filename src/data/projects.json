@@ -1,38 +1,26 @@
 [
   {
     "name": "Galgalo Imports",
-    "description": "Premium vehicle OEM part imports and logistics management.",
+    "description": "Website for a company that supplies genuine car parts from Japan to customers across Africa.",
     "url": "https://galgaloimports.com",
-    "tags": ["E-commerce", "Inventory Management", "Global Logistics"],
-    "impact": "Built around a parts filtering system that helps customers find the right part quickly.",
-    "image": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1000&auto=format&fit=crop",
-    "year": "2026"
+    "service": "ecommerce-solutions"
   },
   {
     "name": "Jelan Education",
-    "description": "Global work and education placement agency connecting talent with opportunity.",
+    "description": "Website for a Nairobi agency that helps people study and work abroad. Visitors can book a consultation or apply.",
     "url": "https://jelaneducation.com",
-    "tags": ["User Portal", "Application Tracking", "Global Education"],
-    "impact": "Streamlined the placement workflow with an intuitive applicant dashboard.",
-    "image": "https://images.unsplash.com/photo-1523050335392-9bc56753d130?q=80&w=1000&auto=format&fit=crop",
-    "year": "2026"
+    "service": "custom-web-development"
   },
   {
     "name": "Ruby Catalogue",
-    "description": "A high-end digital showcase for interior and exterior decor, specializing in premium window blinds, window films, carpets, wallpapers, and contact papers.",
+    "description": "Online catalogue of wallpapers, blinds, window films and flooring, arranged by type and finish.",
     "url": "https://rubycatalogue.co.ke",
-    "tags": ["Window Blinds", "Window Films", "Carpets", "Wallpapers", "Interior Decor", "Catalogue Management"],
-    "impact": "Designed for seamless browsing of large-scale product inventories with a focus on high-fidelity visual exploration.",
-    "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000&auto=format&fit=crop",
-    "year": "2026"
+    "service": "ecommerce-solutions"
   },
   {
     "name": "Ruby Interiors Ke",
-    "description": "A comprehensive online store for luxury decor, providing a direct-to-consumer shopping experience for window blinds, films, carpets, and wallpapers.",
+    "description": "Product website for a Nairobi decor showroom, where customers can ask for a quote or chat on WhatsApp.",
     "url": "https://rubyinteriors.co.ke",
-    "tags": ["Window Blinds", "Window Films", "Carpets", "Wallpapers", "Interior Decor", "E-commerce & Payments"],
-    "impact": "Engineered with a streamlined, secure checkout flow to turn decor inspiration into instant sales.",
-    "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000&auto=format&fit=crop",
-    "year": "2026"
+    "service": "ecommerce-solutions"
   }
 ]

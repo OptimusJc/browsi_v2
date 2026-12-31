@@ -2,12 +2,10 @@ import { useRef } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import WorkCard from '@/src/components/WorkCard';
 import WhoWeAre from '@/src/components/WhoWeAre';
 import SplitButton from '@/src/components/SplitButton';
 
 import { siteContent } from '@/src/data/content';
-import projects from '@/src/data/projects.json';
 import posts from '@/src/data/posts.json';
 
 export default function Home() {
@@ -61,10 +59,10 @@ export default function Home() {
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <Link
-              to="/work"
+              to="/services"
               className="group bg-primary text-background px-10 py-5 rounded-full text-lg font-bold flex items-center gap-3 hover:scale-105 transition-transform"
             >
-              View The Browsi Gallery
+              See our services
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -96,68 +94,6 @@ export default function Home() {
                 </h3>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Work */}
-      <section className="py-20 px-6 bg-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
-            {/* Left Column */}
-            <div className="space-y-24">
-              <WorkCard 
-                title={projects[0].name} 
-                client={projects[0].name} 
-                year={projects[0].year}
-                image={projects[0].image}
-                description={projects[0].description}
-                tags={projects[0].tags}
-                impact={projects[0].impact}
-                url={projects[0].url}
-              />
-              <WorkCard 
-                title={projects[1].name} 
-                client={projects[1].name} 
-                year={projects[1].year}
-                image={projects[1].image}
-                description={projects[1].description}
-                tags={projects[1].tags}
-                impact={projects[1].impact}
-                url={projects[1].url}
-              />
-            </div>
-
-            {/* Right Column */}
-            <div className="space-y-24 md:pt-64">
-              <div className="hidden md:block mb-32">
-                <div className="flex items-center gap-2 text-sm font-bold text-white mb-6">
-                  <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                  The Browsi Gallery
-                </div>
-                <h2 className="text-5xl lg:text-7xl font-bold tracking-tighter leading-[0.9]">
-                  Take a look at<br />our projects
-                </h2>
-              </div>
-
-              <WorkCard 
-                title={projects[2].name} 
-                client={projects[2].name} 
-                year={projects[2].year}
-                image={projects[2].image}
-                description={projects[2].description}
-                tags={projects[2].tags}
-                impact={projects[2].impact}
-                url={projects[2].url}
-                showBadge
-              />
-              
-              <div className="pt-12">
-                <Link to="/work" className="flex items-center gap-2 text-primary font-bold group text-xl">
-                  View The Browsi Gallery <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>

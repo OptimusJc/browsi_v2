@@ -4,42 +4,20 @@ import { cn } from '@/src/lib/utils';
 import { Menu, X, Sun, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import SplitButton from './SplitButton';
+import { siteContent } from '@/src/data/content';
 
 const navLinks = [
   { name: 'Services', path: '/services', hasDropdown: true },
-  { name: 'Gallery', path: '/work' },
   { name: 'About', path: '/about' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' },
 ];
 
-const services = [
-  {
-    title: "Custom Web Development",
-    desc: "Building high-performance, scalable code.",
-    path: "/services/custom-web-development"
-  },
-  {
-    title: "UI/UX Design",
-    desc: "Creating intuitive, beautiful user interfaces.",
-    path: "/services/ui-ux-design"
-  },
-  {
-    title: "E-commerce Solutions",
-    desc: "Optimizing seamless online shopping experiences.",
-    path: "/services/ecommerce-solutions"
-  },
-  {
-    title: "SEO & Performance Optimization",
-    desc: "Boosting rankings and load speeds.",
-    path: "/services/seo-performance"
-  },
-  {
-    title: "Digital Strategy & Consultation",
-    desc: "Aligning technology with business goals.",
-    path: "/services/digital-strategy"
-  }
-]
+const services = siteContent.services.modules.map(({ id, title, short }) => ({
+  title,
+  desc: short,
+  path: `/services/${id}`,
+}));
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
