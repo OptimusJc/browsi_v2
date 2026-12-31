@@ -108,17 +108,6 @@ export default function ServiceDetail() {
               ))}
             </ul>
 
-            {service.insight && (
-              <div className="mt-20 p-8 bg-primary/5 border border-primary/20 rounded-[2rem] relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                  <ArrowRight className="w-20 h-20 -rotate-45" />
-                </div>
-                <h4 className="text-primary text-xs font-bold uppercase tracking-widest mb-4">Expert Insight 2026</h4>
-                <p className="text-xl font-bold text-white leading-relaxed relative z-10">
-                  "{service.insight}"
-                </p>
-              </div>
-            )}
           </div>
           <div className="glass-card flex flex-col justify-center items-center text-center p-12">
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8">

@@ -17,6 +17,7 @@ import Contact from './pages/Contact';
 import ServiceDetail from './pages/ServiceDetail';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
+import NotFound from './pages/NotFound';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,6 +55,7 @@ function AnimatedRoutes() {
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
           <Route path="/blog" element={<PageWrapper><Blog /></PageWrapper>} />
           <Route path="/blog/:slug" element={<PageWrapper><BlogPost /></PageWrapper>} />
+          <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
       </motion.div>
     </AnimatePresence>

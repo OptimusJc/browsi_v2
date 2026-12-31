@@ -1,50 +1,11 @@
-import { motion } from 'motion/react';
-import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Phone, Mail, MapPin, Hash, Star, Send, Linkedin, Twitter, Instagram, Github } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import SplitButton from './SplitButton';
 import { siteContent } from '@/src/data/content';
 
 export default function Footer() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Newsletter logic would go here
-    console.log("Newsletter signup:", email);
-    setEmail("");
-  };
-
   return (
     <footer className="bg-background pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden">
-      {/* Social Sidebar - Floating on the left */}
-      <div className="hidden lg:flex flex-col gap-4 absolute left-6 top-32">
-        {[
-          { icon: Linkedin, label: 'LinkedIn' },
-          { icon: Twitter, label: 'X' },
-          { icon: Instagram, label: 'Instagram' },
-          { icon: Github, label: 'Github' }
-        ].map((social) => (
-          <a
-            key={social.label}
-            href="#"
-            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-background transition-all group"
-          >
-            <span className="sr-only">{social.label}</span>
-            <social.icon className="w-4 h-4 group-hover:scale-110 transition-transform" />
-          </a>
-        ))}
-      </div>
-
       <div className="max-w-7xl mx-auto relative">
         {/* Top Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
@@ -54,22 +15,10 @@ export default function Footer() {
             </h2>
             <div className="flex flex-wrap items-center gap-8">
               <SplitButton text="Start a project" to="/contact" size="lg" />
-              
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold">5.0</span>
-                  <span className="text-xs text-gray-500">from 69 reviews</span>
-                </div>
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-primary text-primary" />
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-2 gap-12">
             {/* Column 2: Navigation */}
             <div>
               <h4 className="text-gray-500 font-bold text-sm uppercase tracking-widest mb-8">Explore</h4>
@@ -100,38 +49,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 4: Connect */}
-            <div className="col-span-2 md:col-span-1">
-              <h4 className="text-gray-500 font-bold text-sm uppercase tracking-widest mb-8">Connect</h4>
-              <div className="space-y-8">
-                <div className="flex gap-4">
-                  {[Linkedin, Twitter, Instagram].map((Icon, i) => (
-                    <a key={i} href="#" className="text-gray-400 hover:text-primary transition-colors">
-                      <Icon className="w-5 h-5" />
-                    </a>
-                  ))}
-                </div>
-                <div>
-                  <p className="text-sm text-gray-400 mb-4">Stay ahead of the curve.</p>
-                  <form onSubmit={handleNewsletterSubmit} className="relative">
-                    <input
-                      type="email"
-                      placeholder="Email address"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      required
-                    />
-                    <button 
-                      type="submit"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-background hover:scale-110 transition-transform"
-                    >
-                      <Send className="w-4 h-4" />
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -153,7 +70,7 @@ export default function Footer() {
           <div className="flex flex-col gap-4 lg:items-end text-gray-400 text-sm font-medium">
             <div className="flex items-center gap-3">
               <Mail className="w-4 h-4 text-primary" />
-              <span>{siteContent.contact.email}</span>
+              <a href={`mailto:${siteContent.contact.email}`} className="hover:text-primary transition-colors">{siteContent.contact.email}</a>
             </div>
             <div className="flex items-center gap-3">
               <MapPin className="w-4 h-4 text-primary" />
@@ -174,15 +91,10 @@ export default function Footer() {
           <div className="flex items-center gap-8">
             <span className="text-white text-lg font-black tracking-tighter">Browsi</span>
             <span>{`© ${new Date().getFullYear()} Browsi Agency`}</span>
-            <span className="hidden md:inline">Company Reg Number 10539058</span>
           </div>
           <div className="flex items-center gap-8">
-            <span>Global Web Engineering</span>
+            <span>{siteContent.contact.location}</span>
             <span>All Rights Reserved</span>
-            <div className="flex gap-4">
-              <Link to="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link to="#" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
           </div>
         </div>
       </div>

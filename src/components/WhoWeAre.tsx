@@ -1,19 +1,9 @@
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import SplitButton from './SplitButton';
+import projects from '@/src/data/projects.json';
 import { useRef, useState, useEffect } from 'react';
 
-const clientLogos = [
-  { name: 'L\'OCCITANE', logo: 'L\'OCCITANE' },
-  { name: 'THE COUTURE CLUB', logo: 'THE COUTURE CLUB' },
-  { name: 'GARY NEVILLE', logo: 'GARY NEVILLE' },
-  { name: 'B&M', logo: 'B&M' },
-  { name: 'AURA', logo: 'AURA' },
-  { name: 'NEXUS', logo: 'NEXUS' },
-  { name: 'SYNTHETIX', logo: 'SYNTHETIX' },
-  { name: 'VANTAGE', logo: 'VANTAGE' },
-];
+const clientLogos = projects.map(({ name }) => ({ name, logo: name.toUpperCase() }));
 
 export default function WhoWeAre() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,14 +28,6 @@ export default function WhoWeAre() {
 
             <div className="flex flex-wrap items-center gap-8">
               <SplitButton text="About Browsi" to="/about" size="sm" />
-              
-              <Link 
-                to="/team" 
-                className="group flex items-center gap-2 text-base font-bold hover:text-primary transition-colors"
-              >
-                Meet the Team
-                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </Link>
             </div>
           </div>
         </div>
@@ -61,7 +43,7 @@ export default function WhoWeAre() {
               ease: "linear" 
             }}
           >
-            {[...clientLogos, ...clientLogos].map((client, i) => (
+            {[...clientLogos, ...clientLogos, ...clientLogos, ...clientLogos].map((client, i) => (
               <div 
                 key={`${client.name}-${i}`}
                 className="text-2xl md:text-4xl font-black tracking-widest opacity-20 hover:opacity-100 hover:text-primary transition-all duration-500 cursor-default grayscale hover:grayscale-0"

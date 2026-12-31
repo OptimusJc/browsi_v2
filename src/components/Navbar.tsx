@@ -229,11 +229,11 @@ export default function Navbar() {
                               <div className="bg-white/5 rounded-2xl p-5 h-full flex flex-col">
                                 <h4 className="font-bold text-sm text-white mb-1.5">View all Services</h4>
                                 <p className="text-[11px] text-gray-500 leading-relaxed mb-4">
-                                  We don't stop there, check out all the services we offer here at Noir
+                                  Five ways we help SMEs and corporates put software to work
                                 </p>
                                 <div className="mt-auto relative aspect-square rounded-xl overflow-hidden">
                                   <img 
-                                    src="https://picsum.photos/seed/service-noir/400/400" 
+                                    src="https://picsum.photos/seed/service-browsi/400/400" 
                                     alt="Services" 
                                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                                     referrerPolicy="no-referrer"

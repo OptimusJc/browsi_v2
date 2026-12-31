@@ -83,7 +83,7 @@ export default function WorkCard({
             {impact && (
               <div className="pt-4 border-t border-white/10">
                 <p className="text-[10px] text-primary font-bold uppercase tracking-[0.2em] mb-1">Browsi Impact</p>
-                <p className="text-xs text-gray-300 italic">"{impact}"</p>
+                <p className="text-xs text-gray-300 italic">{impact}</p>
               </div>
             )}
 

@@ -5,10 +5,8 @@ import { Link } from 'react-router-dom';
 import WorkCard from '@/src/components/WorkCard';
 import WhoWeAre from '@/src/components/WhoWeAre';
 import SplitButton from '@/src/components/SplitButton';
-import Testimonials from '@/src/components/Testimonials';
 
 import { siteContent } from '@/src/data/content';
-import stats from '@/src/data/stats.json';
 import projects from '@/src/data/projects.json';
 import posts from '@/src/data/posts.json';
 
@@ -80,53 +78,6 @@ export default function Home() {
 
       {/* Who We Are Section */}
       <WhoWeAre />
-
-      {/* Stats Section */}
-      <section className="py-20 px-6 bg-surface/30 relative group">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <div>
-            <div className="flex items-baseline gap-4 mb-4">
-              <h2 className="text-7xl md:text-9xl font-extrabold text-primary tracking-tighter">{stats.performance.value}</h2>
-              <p className="text-2xl md:text-3xl font-bold tracking-tight">PERFORMANCE</p>
-            </div>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-md mb-12">
-              "Browsi doesn't just build websites; they engineer digital foundations. 
-              Our performance metrics didn't just improve—they transformed."
-            </p>
-            
-            <div className="grid grid-cols-2 gap-12 border-t border-white/5 pt-12">
-              <div>
-                <p className="text-4xl font-extrabold text-white mb-2">{stats.established.value}</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.established.label}</p>
-              </div>
-              <div>
-                <p className="text-4xl font-extrabold text-white mb-2">{stats.launches.value}</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{stats.launches.label}</p>
-              </div>
-            </div>
-
-            <div className="mt-16 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-surface-light border border-white/10" />
-              <div>
-                <p className="font-bold">Sarah Jenkins</p>
-                <p className="text-xs text-gray-500 uppercase tracking-widest">CEO, Aura Fashion</p>
-              </div>
-            </div>
-          </div>
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-surface">
-            <img 
-              src="https://picsum.photos/seed/kinetic/800/800" 
-              alt="Kinetic Design" 
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute bottom-8 left-8 right-8 p-6 glass-card opacity-0 group-hover:opacity-100 transition-opacity">
-              <p className="text-[10px] text-primary font-bold uppercase tracking-widest mb-2">ROI Insight</p>
-              <p className="text-xs text-gray-300 leading-relaxed">{stats.roi_benchmark}</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Capabilities Section */}
       <section className="py-20 px-6">
@@ -310,9 +261,6 @@ export default function Home() {
           </div>
         </div>
       </Link>
-
-      {/* Testimonials Section */}
-      // <Testimonials />
 
       {/* Blog Section */}
       <section className="py-20 px-6 bg-background overflow-hidden">

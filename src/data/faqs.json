@@ -14,7 +14,7 @@
   {
     "id": "performance-standards-2026",
     "category": "Tech",
-    "question": "How do you maintain 100/100 Core Web Vitals in a 2026 environment?",
+    "question": "How do you keep websites fast?",
     "answer": "We optimize for the 'Interaction to Next Paint' (INP) era. By leveraging edge-side rendering and predictive asset loading, we ensure that every click feels instantaneous, regardless of the user's device or connection speed."
   },
   {
@@ -51,7 +51,7 @@
     "id": "accessibility-ai",
     "category": "Design",
     "question": "How do you ensure accessibility in AI-driven interfaces?",
-    "answer": "Accessibility is baked into our AI workflows. We use automated audits to ensure WCAG 2.3 compliance at every stage, while our human designers ensure that the 'emotional ROI' of the site is accessible to everyone, regardless of ability."
+    "answer": "Accessibility is baked into our AI workflows. We use automated audits to ensure WCAG 2.2 compliance at every stage, while our human designers ensure that the 'emotional ROI' of the site is accessible to everyone, regardless of ability."
   },
   {
     "id": "digital-growth-strategy",
