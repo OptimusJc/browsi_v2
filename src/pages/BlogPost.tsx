@@ -104,9 +104,11 @@ export default function BlogPost() {
 
           {/* Content */}
           <article className="mb-32">
-            <p className="text-2xl text-neutral-300 font-medium leading-relaxed mb-12 italic border-l-4 border-tertiary pl-8">
-              {post.excerpt}
-            </p>
+            {post.hasOwnExcerpt && (
+              <p className="text-2xl text-neutral-300 font-medium leading-relaxed mb-12 italic border-l-4 border-tertiary pl-8">
+                {post.excerpt}
+              </p>
+            )}
             {/* Sanitized in src/lib/blog.ts */}
             <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
           </article>

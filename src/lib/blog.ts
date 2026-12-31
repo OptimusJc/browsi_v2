@@ -17,6 +17,8 @@ export interface Post {
   isoDate: string;
   readTime: string;
   excerpt: string;
+  /** False if WordPress made the excerpt by cutting the article's own opening */
+  hasOwnExcerpt: boolean;
   /** Sanitized HTML */
   html: string;
   image?: string;
@@ -96,11 +98,17 @@ function readTime(html: string) {
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
+function repeatsOpening(excerpt: string, html: string) {
+  const plain = (text: string) => text.replace(/\s+/g, ' ').trim();
+  return plain(toText(html)).startsWith(plain(excerpt.replace(/\[…\]$/, '')));
+}
+
 function fromWordPress(item: any): Post {
   const media = item._embedded?.['wp:featuredmedia']?.[0];
   const terms = (item._embedded?.['wp:term'] ?? []).flat();
   const category = terms.find((term: any) => term.taxonomy === 'category');
   const title = toText(item.title.rendered);
+  const excerpt = toText(item.excerpt.rendered);
   return {
     slug: item.slug,
     title,
@@ -112,7 +120,8 @@ function fromWordPress(item: any): Post {
     }),
     isoDate: item.date,
     readTime: readTime(item.content.rendered),
-    excerpt: toText(item.excerpt.rendered),
+    excerpt: excerpt.replace(/ ?\[…\]$/, '…'),
+    hasOwnExcerpt: !repeatsOpening(excerpt, item.content.rendered),
     html: sanitize(item.content.rendered),
     image: media?.media_details?.sizes?.large?.source_url ?? media?.source_url,
     imageAlt: media?.alt_text || title,
@@ -122,6 +131,7 @@ function fromWordPress(item: any): Post {
 const samples: Post[] = samplePosts.map(({ content, ...post }) => ({
   ...post,
   isoDate: post.date,
+  hasOwnExcerpt: true,
   html: content
     .split('\n\n')
     .map((para) => `<p>${para}</p>`)
