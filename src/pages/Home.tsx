@@ -262,11 +262,11 @@ export default function Home() {
                     transition={{ delay: index * 0.1 }}
                     className="flex-shrink-0 w-[85vw] md:w-[400px] group cursor-pointer"
                   >
-                    <Link to={`/blog/${post.slug}`} className="block">
-                      <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden mb-8">
+                    <Link to={`/blog/${post.slug}`} className="block h-full p-4 rounded-[2.5rem] border border-white/35 hover:border-accent transition-colors">
+                      <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-surface mb-6">
                         <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                       </div>
-                      <div className="space-y-4">
+                      <div className="space-y-4 px-2 pb-4">
                         <div className="flex items-center gap-2 text-sm text-neutral-400 font-medium">
                           <div className="w-1 h-1 rounded-full bg-primary" />
                           {post.readTime}

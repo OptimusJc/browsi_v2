@@ -90,11 +90,11 @@ export default function Blog() {
         {/* Featured Post */}
         {featuredPost && (
           <section className="mb-32">
-            <Link to={`/blog/${featuredPost.slug}`} className="group grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="relative aspect-[16/9] lg:aspect-square rounded-[3rem] overflow-hidden bg-surface">
+            <Link to={`/blog/${featuredPost.slug}`} className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center p-4 md:p-6 rounded-[2.5rem] md:rounded-[3rem] border border-white/35 hover:border-accent transition-colors">
+              <div className="relative aspect-[16/9] lg:aspect-square rounded-[1.5rem] overflow-hidden bg-surface">
                 <PostImage post={featuredPost} className="grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105" />
               </div>
-              <div className="space-y-8">
+              <div className="space-y-8 px-2 pb-4 lg:py-4 lg:pr-6">
                 <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-accent">
                   <span>{featuredPost.category}</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -125,11 +125,11 @@ export default function Blog() {
                 transition={{ delay: index * 0.1 }}
                 className={index % 3 === 1 ? "lg:mt-20" : ""}
               >
-                <Link to={`/blog/${post.slug}`} className="group block">
-                  <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden bg-surface mb-8">
+                <Link to={`/blog/${post.slug}`} className="group block h-full p-4 rounded-[2.5rem] border border-white/35 hover:border-accent transition-colors">
+                  <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-surface mb-6">
                     <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                   </div>
-                  <div className="space-y-4">
+                  <div className="space-y-4 px-2 pb-4">
                     <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
                       <span className="text-accent">{post.category}</span>
                       <div className="w-1 h-1 rounded-full bg-neutral-700" />
