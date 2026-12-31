@@ -14,9 +14,14 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   
-  --color-primary: #94FC2E;
-  --color-secondary: #788D02;
-  --color-tertiary: #A1A005;
+  /* Brand palette */
+  --color-primary: #D92546; /* fills and icons; too dark for small text on the dark background */
+  --color-secondary: #D92353; /* second red, for gradients and glows */
+  --color-accent: #D97E96; /* colored text on the dark background */
+  --color-tertiary: #D98F8F; /* small decoration */
+  --color-foreground: #F2F2F2; /* main text */
+  --color-on-primary: #FFFFFF; /* text on primary; #F2F2F2 falls just short of 4.5:1 there */
+
   --color-background: #0A0A0A;
   --color-surface: #1A1A1A;
   --color-surface-light: #262626;
@@ -24,13 +29,13 @@
 
 @layer base {
   body {
-    @apply bg-background text-white font-sans antialiased selection:bg-primary selection:text-background;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary selection:text-on-primary;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-white to-gray-500;
+    @apply bg-clip-text text-transparent bg-linear-to-r from-foreground to-neutral-500;
   }
   
   .glass-card {
@@ -48,6 +53,6 @@
     border-radius: 10px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 252, 46, 0.3);
+    background: rgba(217, 37, 70, 0.3);
   }
 }

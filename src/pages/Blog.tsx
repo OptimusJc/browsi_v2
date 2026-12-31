@@ -24,7 +24,7 @@ export default function Blog() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-primary text-sm font-bold uppercase tracking-[0.4em] mb-6"
+            className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-6"
           >
             Thought Leadership
           </motion.p>
@@ -45,8 +45,8 @@ export default function Blog() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
                   activeCategory === cat 
-                    ? 'bg-primary text-background' 
-                    : 'bg-surface text-gray-400 hover:text-white'
+                    ? 'bg-primary text-on-primary' 
+                    : 'bg-surface text-neutral-400 hover:text-foreground'
                 }`}
               >
                 {cat}
@@ -68,18 +68,18 @@ export default function Blog() {
                 />
               </div>
               <div className="space-y-8">
-                <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-primary">
+                <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-accent">
                   <span>{featuredPost.category}</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span className="text-gray-500">{featuredPost.date}</span>
+                  <span className="text-neutral-400">{featuredPost.date}</span>
                 </div>
-                <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] group-hover:text-primary transition-colors">
+                <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] group-hover:text-accent transition-colors">
                   {featuredPost.title}
                 </h2>
-                <p className="text-xl text-gray-400 leading-relaxed max-w-xl">
+                <p className="text-xl text-neutral-400 leading-relaxed max-w-xl">
                   {featuredPost.excerpt}
                 </p>
-                <div className="flex items-center gap-3 text-white font-bold group-hover:gap-5 transition-all">
+                <div className="flex items-center gap-3 text-foreground font-bold group-hover:gap-5 transition-all">
                   Read Article <ArrowRight className="w-5 h-5 text-primary" />
                 </div>
               </div>
@@ -108,15 +108,15 @@ export default function Blog() {
                     />
                   </div>
                   <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
-                      <span className="text-primary">{post.category}</span>
-                      <div className="w-1 h-1 rounded-full bg-gray-700" />
+                    <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                      <span className="text-accent">{post.category}</span>
+                      <div className="w-1 h-1 rounded-full bg-neutral-700" />
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="text-2xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">
+                    <h3 className="text-2xl font-bold tracking-tight leading-tight group-hover:text-accent transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-gray-400 text-sm line-clamp-2">
+                    <p className="text-neutral-400 text-sm line-clamp-2">
                       {post.excerpt}
                     </p>
                   </div>

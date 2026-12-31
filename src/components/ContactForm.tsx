@@ -14,11 +14,11 @@ const NOT_SURE = 'Not sure yet';
 
 const label = 'block font-bold mb-2';
 const input =
-  'w-full scroll-mt-40 bg-surface-light border border-white/15 rounded-2xl px-5 py-4 placeholder:text-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors aria-invalid:border-red-400';
+  'w-full scroll-mt-40 bg-surface-light border border-white/15 rounded-2xl px-5 py-4 placeholder:text-neutral-400 focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors aria-invalid:border-red-400';
 const primaryButton =
-  'flex-1 bg-primary text-background px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:brightness-110 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
+  'flex-1 bg-primary text-on-primary px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:brightness-90 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 const secondaryButton =
-  'flex-1 border border-white/20 px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
+  'flex-1 border border-white/20 px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 function validate(values: Values): Errors {
   const errors: Errors = {};
@@ -56,7 +56,7 @@ function buildLink(channel: Channel, { subject, body }: ReturnType<typeof buildM
 }
 
 function Optional() {
-  return <span className="font-normal text-gray-400"> (optional)</span>;
+  return <span className="font-normal text-neutral-400"> (optional)</span>;
 }
 
 const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '' }) => {
@@ -127,10 +127,10 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
         <h2 ref={resultRef} tabIndex={-1} className="text-3xl font-extrabold tracking-tight mb-3 focus:outline-none">
           One last step: press send in {app}
         </h2>
-        <p className="text-lg text-gray-400 leading-relaxed mb-8">
+        <p className="text-lg text-neutral-400 leading-relaxed mb-8">
           Your message is written and waiting there. We only receive it after you press send.
         </p>
-        <p className="whitespace-pre-wrap break-words bg-surface-light rounded-2xl p-5 text-gray-300 max-h-72 overflow-y-auto mb-8">
+        <p className="whitespace-pre-wrap break-words bg-surface-light rounded-2xl p-5 text-neutral-300 max-h-72 overflow-y-auto mb-8">
           {message.body}
         </p>
         <p className="font-bold mb-4">Did nothing open?</p>
@@ -147,11 +147,11 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
             {copyState === 'copied' ? 'Copied' : 'Copy message'}
           </button>
         </div>
-        <p role="status" className="text-gray-400 mb-6">
+        <p role="status" className="text-neutral-400 mb-6">
           {copyState === 'copied' && `Message copied. Paste it into an email to ${ourEmail}.`}
           {copyState === 'failed' && `We could not copy it. Select the text above and email it to ${ourEmail}.`}
         </p>
-        <button type="button" onClick={() => setOpenedIn(null)} className="font-bold text-primary hover:underline">
+        <button type="button" onClick={() => setOpenedIn(null)} className="font-bold text-accent hover:underline">
           Change my message
         </button>
       </div>
@@ -178,10 +178,10 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
             <label
               key={service.id}
               className={cn(
-                'cursor-pointer rounded-full border px-5 py-3 text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary',
+                'cursor-pointer rounded-full border px-5 py-3 text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent',
                 values.service === service.id
-                  ? 'bg-primary border-primary text-background'
-                  : 'border-white/20 text-gray-300 hover:bg-white/5',
+                  ? 'bg-primary border-primary text-on-primary'
+                  : 'border-white/20 text-neutral-300 hover:bg-white/5',
               )}
             >
               <input
@@ -221,7 +221,7 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
 
       <div>
         <label htmlFor="details" className={label}>Your message</label>
-        <p id="details-hint" className="text-gray-400 mb-3">{messageHints[values.service] ?? defaultHint}</p>
+        <p id="details-hint" className="text-neutral-400 mb-3">{messageHints[values.service] ?? defaultHint}</p>
         <textarea
           id="details"
           name="details"
@@ -246,7 +246,7 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
               <option key={timeline}>{timeline}</option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <ChevronDown className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
         </div>
       </div>
 
@@ -263,7 +263,7 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
             Send by email
           </button>
         </div>
-        <p className="text-gray-400 mt-4">
+        <p className="text-neutral-400 mt-4">
           This opens your own {whatsapp ? 'WhatsApp or email' : 'email'} with the message filled in, so you can check it before you send. This website does not store what you type.
         </p>
       </div>

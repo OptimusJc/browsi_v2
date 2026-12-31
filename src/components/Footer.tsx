@@ -21,22 +21,22 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-12">
             {/* Column 2: Navigation */}
             <div>
-              <h4 className="text-gray-500 font-bold text-sm uppercase tracking-widest mb-8">Explore</h4>
-              <ul className="space-y-4 text-gray-300 font-medium">
-                <li><Link to="/" className="hover:text-primary transition-colors">Home</Link></li>
-                <li><Link to="/services" className="hover:text-primary transition-colors">Services</Link></li>
-                <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
-                <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
+              <h4 className="text-neutral-400 font-bold text-sm uppercase tracking-widest mb-8">Explore</h4>
+              <ul className="space-y-4 text-neutral-300 font-medium">
+                <li><Link to="/" className="hover:text-accent transition-colors">Home</Link></li>
+                <li><Link to="/services" className="hover:text-accent transition-colors">Services</Link></li>
+                <li><Link to="/about" className="hover:text-accent transition-colors">About</Link></li>
+                <li><Link to="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
               </ul>
             </div>
 
             {/* Column 3: Services Deep-Links */}
             <div>
-              <h4 className="text-gray-500 font-bold text-sm uppercase tracking-widest mb-8">Services</h4>
-              <ul className="space-y-4 text-gray-300 font-medium">
+              <h4 className="text-neutral-400 font-bold text-sm uppercase tracking-widest mb-8">Services</h4>
+              <ul className="space-y-4 text-neutral-300 font-medium">
                 {siteContent.services.modules.map((service) => (
                   <li key={service.id}>
-                    <Link to={`/services/${service.id}`} className="hover:text-primary transition-colors">
+                    <Link to={`/services/${service.id}`} className="hover:text-accent transition-colors">
                       {service.title}
                     </Link>
                   </li>
@@ -51,10 +51,10 @@ export default function Footer() {
         <div className="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
           <div className="max-w-md">
             <div className="text-3xl font-black tracking-tighter mb-4">Browsi<span className="text-primary">.</span></div>
-            <p className="text-gray-400 font-medium leading-relaxed">
+            <p className="text-neutral-400 font-medium leading-relaxed">
               We build the high-performance foundations your business needs to grow. Every line of code is written with scalability and speed as the primary objectives.
             </p>
-            <div className="flex items-center justify-start pt-8 gap-2 text-xs font-bold tracking-[0.3em] uppercase text-gray-500">
+            <div className="flex items-center justify-start pt-8 gap-2 text-xs font-bold tracking-[0.3em] uppercase text-neutral-400">
               <span>Performance</span>
               <div className="w-2 h-2 rounded-full bg-primary" />
               <span>Intuition</span>
@@ -62,10 +62,10 @@ export default function Footer() {
               <span>Impact</span>
             </div>
           </div>
-          <div className="flex flex-col gap-4 lg:items-end text-gray-400 text-sm font-medium">
+          <div className="flex flex-col gap-4 lg:items-end text-neutral-400 text-sm font-medium">
             <div className="flex items-center gap-3">
               <Mail className="w-4 h-4 text-primary" />
-              <a href={`mailto:${siteContent.contact.email}`} className="hover:text-primary transition-colors">{siteContent.contact.email}</a>
+              <a href={`mailto:${siteContent.contact.email}`} className="hover:text-accent transition-colors">{siteContent.contact.email}</a>
             </div>
             <div className="flex items-center gap-3">
               <MapPin className="w-4 h-4 text-primary" />
@@ -76,15 +76,15 @@ export default function Footer() {
 
         {/* Huge Branding Text */}
         <div className="mb-20 overflow-hidden hidden md:block">
-          <h2 className="text-[11vw] lg:text-[10.75vw] 2xl:text-[7.75vw] font-extrabold tracking-tighter leading-[1.3] text-white whitespace-nowrap">
+          <h2 className="text-[11vw] lg:text-[10.75vw] 2xl:text-[7.75vw] font-extrabold tracking-tighter leading-[1.3] text-foreground whitespace-nowrap">
             Crafting since 2021
           </h2>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-wrap justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+        <div className="pt-8 border-t border-white/5 flex flex-wrap justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
           <div className="flex items-center gap-8">
-            <span className="text-white text-lg font-black tracking-tighter">Browsi</span>
+            <span className="text-foreground text-lg font-black tracking-tighter">Browsi</span>
             <span>{`© ${new Date().getFullYear()} Browsi Agency`}</span>
           </div>
           <div className="flex items-center gap-8">

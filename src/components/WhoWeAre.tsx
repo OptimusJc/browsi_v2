@@ -14,7 +14,7 @@ export default function WhoWeAre() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-32">
           {/* Left Side Label */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <div className="flex items-center gap-2 text-sm font-bold text-foreground">
               <div className="w-1.5 h-1.5 rounded-full bg-white" />
               Who are we?
             </div>
@@ -46,7 +46,7 @@ export default function WhoWeAre() {
             {[...clientLogos, ...clientLogos, ...clientLogos, ...clientLogos].map((client, i) => (
               <div 
                 key={`${client.name}-${i}`}
-                className="text-2xl md:text-4xl font-black tracking-widest opacity-20 hover:opacity-100 hover:text-primary transition-all duration-500 cursor-default grayscale hover:grayscale-0"
+                className="text-2xl md:text-4xl font-black tracking-widest opacity-60 hover:opacity-100 hover:text-accent transition-all duration-500 cursor-default grayscale hover:grayscale-0"
               >
                 {client.logo}
               </div>

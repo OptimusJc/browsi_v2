@@ -16,7 +16,7 @@ export default function ServiceDetail() {
     return (
       <div className="py-40 px-6 text-center">
         <h1 className="text-4xl font-bold mb-8">Service not found</h1>
-        <Link to="/services" className="text-primary font-bold hover:underline">
+        <Link to="/services" className="text-accent font-bold hover:underline">
           Back to all services
         </Link>
       </div>
@@ -32,16 +32,16 @@ export default function ServiceDetail() {
         <header>
           <Link
             to="/services"
-            className="group flex w-fit items-center gap-2 text-sm font-bold text-gray-400 hover:text-white transition-colors mb-12"
+            className="group flex w-fit items-center gap-2 text-sm font-bold text-neutral-400 hover:text-foreground transition-colors mb-12"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             All services
           </Link>
-          <h1 className="text-primary text-lg md:text-xl font-bold mb-6">{service.title}</h1>
+          <h1 className="text-accent text-lg md:text-xl font-bold mb-6">{service.title}</h1>
           <p className="text-4xl md:text-7xl font-extrabold tracking-tighter leading-[1.05] max-w-5xl mb-8">
             {service.headline}
           </p>
-          <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed mb-10">{service.description}</p>
+          <p className="text-xl md:text-2xl text-neutral-400 max-w-3xl leading-relaxed mb-10">{service.description}</p>
           <SplitButton text={service.cta} to={contactLink} size="lg" className="w-fit" />
         </header>
 
@@ -49,7 +49,7 @@ export default function ServiceDetail() {
           <h2 className={sectionHeading}>This is for you if</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
             {service.goodFitIf.map((sign) => (
-              <li key={sign} className="flex gap-4 text-lg text-gray-300 leading-relaxed">
+              <li key={sign} className="flex gap-4 text-lg text-neutral-300 leading-relaxed">
                 <CheckCircle2 className="text-primary w-6 h-6 flex-shrink-0 mt-0.5" />
                 {sign}
               </li>
@@ -63,7 +63,7 @@ export default function ServiceDetail() {
             {service.deliverables.map((item) => (
               <div key={item.title} className="glass-card">
                 <h3 className="text-xl md:text-2xl font-bold mb-3">{item.title}</h3>
-                <p className="text-lg text-gray-400 leading-relaxed">{item.text}</p>
+                <p className="text-lg text-neutral-400 leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
@@ -74,9 +74,9 @@ export default function ServiceDetail() {
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {service.steps.map((step, i) => (
               <li key={step.title} className="border-t border-white/20 pt-6">
-                <div className="text-primary font-bold mb-3">{i + 1}</div>
+                <div className="text-accent font-bold mb-3">{i + 1}</div>
                 <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{step.text}</p>
+                <p className="text-neutral-400 leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -92,7 +92,7 @@ export default function ServiceDetail() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           <div>
             <h2 className={sectionHeading}>Common questions</h2>
-            <p className="text-lg text-gray-400 leading-relaxed mb-8 max-w-md">
+            <p className="text-lg text-neutral-400 leading-relaxed mb-8 max-w-md">
               Have a different question? Send it to us and we will answer in plain language.
             </p>
             <SplitButton text={service.cta} to={contactLink} size="lg" className="w-fit" />

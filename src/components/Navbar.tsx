@@ -126,7 +126,7 @@ export default function Navbar() {
                     to={link.path}
                     className={cn(
                       "relative text-sm font-bold flex items-center gap-1.5 px-5 py-2.5 rounded-full whitespace-nowrap transition-colors duration-500",
-                      location.pathname === link.path ? "text-white" : "text-gray-400 hover:text-white"
+                      location.pathname === link.path ? "text-foreground" : "text-neutral-400 hover:text-foreground"
                     )}
                   >
                     <AnimatePresence>
@@ -152,7 +152,7 @@ export default function Navbar() {
                     <motion.span 
                       animate={{ 
                         scale: hoveredPath === link.path ? 1.05 : 1,
-                        color: (hoveredPath === link.path || location.pathname === link.path) ? '#ffffff' : '#9ca3af'
+                        color: (hoveredPath === link.path || location.pathname === link.path) ? '#F2F2F2' : '#A1A1A1'
                       }}
                       className="relative z-10"
                     >
@@ -187,16 +187,16 @@ export default function Navbar() {
                                   <div className="flex items-center justify-between mb-0.5">
                                     <h4 className={cn(
                                       "font-bold text-sm transition-colors",
-                                      location.pathname === service.path ? "text-primary" : "text-white group-hover:text-primary"
+                                      location.pathname === service.path ? "text-accent" : "text-foreground group-hover:text-accent"
                                     )}>
                                       {service.title}
                                     </h4>
                                     <ArrowUpRight className={cn(
                                       "w-3.5 h-3.5 transition-all",
-                                      location.pathname === service.path ? "text-primary opacity-100 translate-x-0" : "text-gray-500 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0"
+                                      location.pathname === service.path ? "text-accent opacity-100 translate-x-0" : "text-neutral-400 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0"
                                     )} />
                                   </div>
-                                  <p className="text-[11px] text-gray-500 leading-tight">
+                                  <p className="text-[11px] text-neutral-400 leading-tight">
                                     {service.desc}
                                   </p>
                                 </Link>
@@ -205,8 +205,8 @@ export default function Navbar() {
 
                             <div className="col-span-2">
                               <div className="bg-white/5 rounded-2xl p-5 h-full flex flex-col">
-                                <h4 className="font-bold text-sm text-white mb-1.5">View all Services</h4>
-                                <p className="text-[11px] text-gray-500 leading-relaxed mb-4">
+                                <h4 className="font-bold text-sm text-foreground mb-1.5">View all Services</h4>
+                                <p className="text-[11px] text-neutral-400 leading-relaxed mb-4">
                                   Five ways we help SMEs and corporates put software to work
                                 </p>
                                 <div className="mt-auto relative aspect-square rounded-xl overflow-hidden">
@@ -243,7 +243,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.02 }}
                 className="flex items-center bg-white/5 border border-white/5 rounded-full p-1 md:p-1.5 whitespace-nowrap backdrop-blur-md hover:bg-white/10 transition-colors duration-500"
               >
-                <button className="text-gray-400 hover:text-white transition-colors p-2 md:p-2.5 rounded-full hover:bg-white/5">
+                <button className="text-neutral-400 hover:text-foreground transition-colors p-2 md:p-2.5 rounded-full hover:bg-white/5">
                   <Sun className="w-3.5 h-3.5 md:w-4 md:h-4" />
                 </button>
                 <div className="hidden md:block">
@@ -251,7 +251,7 @@ export default function Navbar() {
                 </div>
                 <div className="md:hidden">
                   <button 
-                    className="text-white p-2" 
+                    className="text-foreground p-2" 
                     onClick={() => setIsOpen(!isOpen)}
                   >
                     {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -281,7 +281,7 @@ export default function Navbar() {
                     onClick={() => !link.hasDropdown && setIsOpen(false)}
                     className={cn(
                       "text-2xl font-black flex items-center justify-between transition-colors",
-                      location.pathname === link.path ? "text-primary" : "text-white hover:text-primary"
+                      location.pathname === link.path ? "text-accent" : "text-foreground hover:text-accent"
                     )}
                   >
                     {link.name}
@@ -308,9 +308,9 @@ export default function Navbar() {
                         >
                           <span className={cn(
                             "text-sm font-bold transition-colors",
-                            location.pathname === service.path ? "text-primary" : "text-white"
+                            location.pathname === service.path ? "text-accent" : "text-foreground"
                           )}>{service.title}</span>
-                          <span className="text-[10px] text-gray-500">{service.desc}</span>
+                          <span className="text-[10px] text-neutral-400">{service.desc}</span>
                         </Link>
                       ))}
                     </motion.div>
@@ -323,14 +323,14 @@ export default function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setIsOpen(false)}
-                className="bg-white text-black px-6 py-4 rounded-full text-center font-black text-lg hover:bg-primary hover:text-background transition-colors"
+                className="bg-foreground text-background px-6 py-4 rounded-full text-center font-black text-lg hover:bg-primary hover:text-on-primary transition-colors"
               >
                 Start a Project
               </Link>
               <div className="flex items-center justify-between px-4">
-                <span className="text-gray-500 text-sm font-medium">Dark Mode</span>
+                <span className="text-neutral-400 text-sm font-medium">Dark Mode</span>
                 <button className="bg-white/5 p-3 rounded-full border border-white/10">
-                  <Sun className="w-5 h-5 text-white" />
+                  <Sun className="w-5 h-5 text-foreground" />
                 </button>
               </div>
             </div>
