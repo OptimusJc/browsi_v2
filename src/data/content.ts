@@ -28,6 +28,11 @@ export const siteContent = {
     ],
   },
   about,
+  blog: {
+    // Address of the WordPress site that holds the articles, such as "https://cms.example.com".
+    // If left empty, the sample articles in posts.json are shown.
+    wordpressUrl: "https://cms.browsidigital.co.ke",
+  },
   contact: {
     headline: "Tell us what you need.",
     intro: "Describe the problem in your own words. You do not need a brief, a budget or any technical knowledge to get started.",
