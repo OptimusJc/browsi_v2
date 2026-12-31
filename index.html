@@ -7,6 +7,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Browsi | Web agency in Nairobi, Kenya</title>
     <meta name="description" content="Browsi is a web agency in Nairobi, Kenya. We build websites, online stores and custom software for SMEs and corporates." />
+    <script>
+      // Sets the saved theme before the first paint. src/lib/theme.ts saves it.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

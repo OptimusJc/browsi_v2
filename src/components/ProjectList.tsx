@@ -3,9 +3,9 @@ import allProjects from '@/src/data/projects.json';
 
 export default function ProjectList({ projects }: { projects: typeof allProjects }) {
   return (
-    <ul className="border-b border-white/10">
+    <ul className="border-b border-overlay/10">
       {projects.map((project) => (
-        <li key={project.name} className="border-t border-white/10">
+        <li key={project.name} className="border-t border-overlay/10">
           <a
             href={project.url}
             target="_blank"

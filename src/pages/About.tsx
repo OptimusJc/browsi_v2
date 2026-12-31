@@ -17,7 +17,7 @@ export default function About() {
           <h1 className="text-accent text-lg md:text-xl font-bold mb-6">About Browsi</h1>
           <p className="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1] max-w-5xl mb-8">{headline}</p>
           <p className="text-xl md:text-2xl text-neutral-400 max-w-3xl leading-relaxed mb-16">{intro}</p>
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-y border-white/10 py-8">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-y border-overlay/10 py-8">
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-neutral-400 mb-1">{fact.label}</dt>
@@ -60,7 +60,7 @@ export default function About() {
           <h2 className={`${sectionHeading} mb-10`}>What you can expect from us</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {principles.map((principle) => (
-              <li key={principle.title} className="border-t border-white/20 pt-6">
+              <li key={principle.title} className="border-t border-overlay/20 pt-6">
                 <h3 className="text-xl font-bold mb-2">{principle.title}</h3>
                 <p className="text-neutral-400 leading-relaxed">{principle.text}</p>
               </li>
@@ -86,7 +86,7 @@ export default function About() {
               <li key={service.id}>
                 <Link
                   to={`/services/${service.id}`}
-                  className="group flex items-center justify-between gap-6 rounded-2xl px-4 py-5 -mx-4 hover:bg-white/5 transition-colors"
+                  className="group flex items-center justify-between gap-6 rounded-2xl px-4 py-5 -mx-4 hover:bg-overlay/5 transition-colors"
                 >
                   <span>
                     <span className="block text-xl font-bold mb-1 group-hover:text-accent transition-colors">{service.title}</span>

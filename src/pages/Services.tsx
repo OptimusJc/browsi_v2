@@ -21,7 +21,7 @@ export default function Services() {
             <Link
               key={module.id}
               to={`/services/${module.id}`}
-              className="group glass-card hover:bg-white/5 transition-colors flex flex-col"
+              className="group glass-card hover:bg-overlay/5 transition-colors flex flex-col"
             >
               <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-accent mb-4">{module.title}</h2>
               <p className="text-lg text-foreground font-medium leading-snug mb-6">{module.headline}</p>
