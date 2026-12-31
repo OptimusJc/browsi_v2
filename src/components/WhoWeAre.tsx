@@ -23,7 +23,7 @@ export default function WhoWeAre() {
           {/* Right Side Content */}
           <div className="lg:col-span-8">
             <h2 className="text-4xl lg:text-4xl font-bold leading-[1.1] tracking-tight mb-12">
-              Browsi is a modern web development agency that engineers the way the world browses. We turn passive browsing into active engagement through performance, intuition, and impact.
+              We help small and medium businesses get found online, show what they sell and take orders. For corporates, we build systems that keep requests, documents and approvals in one place.
             </h2>
 
             <div className="flex flex-wrap items-center gap-8">
@@ -33,7 +33,8 @@ export default function WhoWeAre() {
         </div>
 
         {/* Client Logos Infinite Scroll */}
-        <div className="relative mt-20 overflow-hidden py-10 border-y border-white/5">
+        <p className="text-neutral-400">Businesses we have worked with</p>
+        <div className="relative mt-6 overflow-hidden py-10 border-y border-white/5">
           <motion.div 
             className="flex items-center gap-24 whitespace-nowrap w-max"
             animate={{ x: ["0%", "-50%"] }}

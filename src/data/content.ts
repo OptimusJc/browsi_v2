@@ -3,8 +3,8 @@ import { services } from './services';
 
 export const siteContent = {
   home: {
-    hero: "Browsi: Elevating the Standard of Every Click.",
-    subHero: "We don't just build websites; we engineer the way the world browses. Browsi turns passive browsing into active engagement, creating digital experiences that feel as natural as breathing.",
+    hero: "Websites and software that solve business problems.",
+    subHero: "Browsi is a web agency in Nairobi, Kenya. We build websites, online stores and business systems for SMEs and corporates, so customers can find you and your team spends less time on paperwork.",
   },
   services: {
     main: {

@@ -65,7 +65,7 @@ export default function FloatingBadge() {
             </defs>
             <text className="text-[9px] font-black fill-accent uppercase tracking-widest">
               <textPath xlinkHref="#floatingCirclePath">
-                Let's talk websites • Let's talk branding • Let's talk SEO •
+                Let's talk websites • Let's talk software • Let's talk SEO •
               </textPath>
             </text>
           </svg>
