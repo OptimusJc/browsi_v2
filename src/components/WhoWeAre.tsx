@@ -15,7 +15,7 @@ export default function WhoWeAre() {
           {/* Left Side Label */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2 text-sm font-bold text-foreground">
-              <div className="w-1.5 h-1.5 rounded-full bg-white" />
+              <div className="w-1.5 h-1.5 rounded-full bg-foreground" />
               Who are we?
             </div>
           </div>
@@ -34,7 +34,7 @@ export default function WhoWeAre() {
 
         {/* Client Logos Infinite Scroll */}
         <p className="text-neutral-400">Businesses we have worked with</p>
-        <div className="relative mt-6 overflow-hidden py-10 border-y border-white/5">
+        <div className="relative mt-6 overflow-hidden py-10 border-y border-overlay/5">
           <motion.div 
             className="flex items-center gap-24 whitespace-nowrap w-max"
             animate={{ x: ["0%", "-50%"] }}

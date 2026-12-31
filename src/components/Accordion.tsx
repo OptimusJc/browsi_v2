@@ -14,7 +14,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
   return (
     <div className={cn(
       "mb-4 overflow-hidden transition-all duration-300 rounded-[2rem]",
-      isOpen ? "bg-white/10" : "bg-white/5 hover:bg-white/10"
+      isOpen ? "bg-overlay/10" : "bg-overlay/5 hover:bg-overlay/10"
     )}>
       <button
         onClick={onClick}
@@ -28,7 +28,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
         </span>
         <div className={cn(
           "w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300",
-          isOpen ? "bg-primary rotate-45" : "bg-white/10 group-hover:bg-primary/20"
+          isOpen ? "bg-primary rotate-45" : "bg-overlay/10 group-hover:bg-primary/20"
         )}>
           <ArrowUpRight className={cn(
             "w-5 h-5 transition-colors",

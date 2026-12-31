@@ -73,7 +73,7 @@ export default function ServiceDetail() {
           <h2 className={sectionHeading}>How it works</h2>
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {service.steps.map((step, i) => (
-              <li key={step.title} className="border-t border-white/20 pt-6">
+              <li key={step.title} className="border-t border-overlay/20 pt-6">
                 <div className="text-accent font-bold mb-3">{i + 1}</div>
                 <h3 className="text-xl font-bold mb-2">{step.title}</h3>
                 <p className="text-neutral-400 leading-relaxed">{step.text}</p>

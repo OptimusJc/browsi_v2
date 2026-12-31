@@ -114,7 +114,7 @@ export default function BlogPost() {
           </article>
 
           {/* Browsi Touchpoint CTA */}
-          <section className="bg-surface p-12 md:p-20 rounded-[4rem] text-center border border-white/5 relative overflow-hidden group">
+          <section className="bg-surface p-12 md:p-20 rounded-[4rem] text-center border border-overlay/5 relative overflow-hidden group">
             <div className="relative z-10">
               <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-8">
                 Ready to modernize your<br />browsing experience?

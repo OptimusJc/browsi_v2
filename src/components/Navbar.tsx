@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/src/lib/utils';
-import { Menu, X, Sun, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import Logo from './Logo';
 import SplitButton from './SplitButton';
 import { siteContent } from '@/src/data/content';
+import { useTheme } from '@/src/lib/theme';
 
 const navLinks = [
   { name: 'Services', path: '/services', hasDropdown: true },
@@ -26,6 +27,9 @@ export default function Navbar() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const ThemeIcon = theme === 'dark' ? Sun : Moon;
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -59,20 +63,14 @@ export default function Navbar() {
         <motion.nav
           initial={{ 
             borderRadius: '0px', 
-            backgroundColor: 'rgba(26, 26, 26, 0.5)',
-            borderColor: 'rgba(255, 255, 255, 0.1)',
             borderWidth: '0px 0px 1px 0px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.3)'
           }}
           animate={{
-            backgroundColor: isScrolled ? 'rgba(26, 26, 26, 0.9)' : 'rgba(26, 26, 26, 0.5)',
             padding: isScrolled ? (isMobile ? '12px 16px' : '8px') : '16px',
             width: isScrolled ? (isMobile ? '92vw' : '70vw') : '100%',
             // maxWidth: isScrolled ? '1200px' : '100%',
             borderRadius: isScrolled ? '9999px' : '0px',
-            borderColor: isScrolled ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.1)',
             borderWidth: isScrolled ? '1px' : '0px 0px 1px 0px',
-            boxShadow: isScrolled ? '0 30px 60px rgba(0,0,0,0.5)' : '0 20px 50px rgba(0,0,0,0.3)',
             y: isScrolled ? 10 : 0,
             scale: isScrolled ? 0.98 : 1,
           }}
@@ -82,7 +80,12 @@ export default function Navbar() {
             damping: 20,
             mass: 0.8,
           }}
-          className="pointer-events-auto flex items-center relative backdrop-blur-2xl border-white/10"
+          className={cn(
+            "pointer-events-auto flex items-center relative backdrop-blur-2xl transition-[background-color,border-color,box-shadow] duration-500",
+            isScrolled
+              ? "bg-surface/90 border-overlay/15 shadow-[0_30px_60px_rgb(0_0_0/calc(0.5*var(--shadow-strength)))]"
+              : "bg-surface/50 border-overlay/10 shadow-[0_20px_50px_rgb(0_0_0/calc(0.3*var(--shadow-strength)))]"
+          )}
         >
           {/* Logo Group - Left Column */}
           <div className="flex-1 flex-shrink-0 flex justify-start items-center">
@@ -95,7 +98,7 @@ export default function Navbar() {
             >
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="bg-white/5 border border-white/5 rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center whitespace-nowrap backdrop-blur-md hover:bg-white/10 transition-colors duration-500"
+                className="bg-overlay/5 border border-overlay/5 rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center whitespace-nowrap backdrop-blur-md hover:bg-overlay/10 transition-colors duration-500"
               >
                 <Link to="/" className="flex-shrink-0">
                   <Logo className="h-7 md:h-9 w-auto" />
@@ -108,7 +111,7 @@ export default function Navbar() {
           <div className="flex-none flex-shrink-0 flex justify-center items-center">
             <motion.div 
               whileHover={{ scale: 1.01 }}
-              className="hidden md:flex items-center bg-white/5 border border-white/5 rounded-full p-1.5 z-10 backdrop-blur-md"
+              className="hidden md:flex items-center bg-overlay/5 border border-overlay/5 rounded-full p-1.5 z-10 backdrop-blur-md"
             >
               {navLinks.map((link) => (
                 <div
@@ -134,7 +137,7 @@ export default function Navbar() {
                       {hoveredPath === link.path && (
                         <motion.div
                           layoutId="hover-pill"
-                          className="absolute inset-0 bg-white/5 rounded-full"
+                          className="absolute inset-0 bg-overlay/5 rounded-full"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
@@ -146,14 +149,13 @@ export default function Navbar() {
                     {location.pathname === link.path && (
                       <motion.div
                         layoutId="nav-pill"
-                        className="absolute inset-0 bg-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.2)] rounded-full"
+                        className="absolute inset-0 bg-overlay/10 shadow-[0_4px_12px_rgb(0_0_0/calc(0.2*var(--shadow-strength)))] rounded-full"
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                       />
                     )}
                     <motion.span 
                       animate={{ 
-                        scale: hoveredPath === link.path ? 1.05 : 1,
-                        color: (hoveredPath === link.path || location.pathname === link.path) ? '#F2F2F2' : '#A1A1A1'
+                        scale: hoveredPath === link.path ? 1.05 : 1
                       }}
                       className="relative z-10"
                     >
@@ -171,8 +173,8 @@ export default function Navbar() {
                         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute top-full left-1/2 -translate-x-1/2 pt-6 w-[600px]"
                       >
-                        <div className="bg-surface/95 backdrop-blur-3xl border border-white/10 rounded-[2rem] p-6 shadow-[0_40px_100px_rgba(0,0,0,0.7)] relative overflow-hidden max-h-[80vh] overflow-y-auto custom-scrollbar">
-                          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-surface border-t border-l border-white/10 rotate-45" />
+                        <div className="bg-surface/95 backdrop-blur-3xl border border-overlay/10 rounded-[2rem] p-6 shadow-[0_40px_100px_rgb(0_0_0/calc(0.7*var(--shadow-strength)))] relative overflow-hidden max-h-[80vh] overflow-y-auto custom-scrollbar">
+                          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-surface border-t border-l border-overlay/10 rotate-45" />
                           
                           <div className="grid grid-cols-5 gap-6">
                             <div className="col-span-3 space-y-0.5">
@@ -182,7 +184,7 @@ export default function Navbar() {
                                   to={service.path}
                                   className={cn(
                                     "group block p-3 rounded-xl transition-all duration-300",
-                                    location.pathname === service.path ? "bg-white/5" : "hover:bg-white/5"
+                                    location.pathname === service.path ? "bg-overlay/5" : "hover:bg-overlay/5"
                                   )}
                                 >
                                   <div className="flex items-center justify-between mb-0.5">
@@ -205,7 +207,7 @@ export default function Navbar() {
                             </div>
 
                             <div className="col-span-2">
-                              <div className="bg-white/5 rounded-2xl p-5 h-full flex flex-col">
+                              <div className="bg-overlay/5 rounded-2xl p-5 h-full flex flex-col">
                                 <h4 className="font-bold text-sm text-foreground mb-1.5">View all Services</h4>
                                 <p className="text-[11px] text-neutral-400 leading-relaxed mb-4">
                                   Five ways we help SMEs and corporates put software to work
@@ -230,7 +232,7 @@ export default function Navbar() {
             </motion.div>
           </div>
 
-          {/* CTA & Dark Mode - Right Column */}
+          {/* CTA & Theme - Right Column */}
           <div className="flex-1 flex-shrink-0 flex justify-end items-center">
             {/* Desktop CTA */}
             <motion.div 
@@ -242,10 +244,15 @@ export default function Navbar() {
             >
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="flex items-center bg-white/5 border border-white/5 rounded-full p-1 md:p-1.5 whitespace-nowrap backdrop-blur-md hover:bg-white/10 transition-colors duration-500"
+                className="flex items-center bg-overlay/5 border border-overlay/5 rounded-full p-1 md:p-1.5 whitespace-nowrap backdrop-blur-md hover:bg-overlay/10 transition-colors duration-500"
               >
-                <button className="text-neutral-400 hover:text-foreground transition-colors p-2 md:p-2.5 rounded-full hover:bg-white/5">
-                  <Sun className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${nextTheme} mode`}
+                  className="cursor-pointer text-neutral-400 hover:text-foreground transition-colors p-2 md:p-2.5 rounded-full hover:bg-overlay/5"
+                >
+                  <ThemeIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
                 </button>
                 <div className="hidden md:block">
                   <SplitButton text="Start a project" to="/contact" />
@@ -272,7 +279,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -20, scale: 0.95, filter: 'blur(10px)' }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="md:hidden fixed top-24 left-4 right-4 bg-surface/95 backdrop-blur-3xl border border-white/10 rounded-3xl p-8 flex flex-col gap-6 shadow-[0_40px_100px_rgba(0,0,0,0.8)] pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar z-[60]"
+            className="md:hidden fixed top-24 left-4 right-4 bg-surface/95 backdrop-blur-3xl border border-overlay/10 rounded-3xl p-8 flex flex-col gap-6 shadow-[0_40px_100px_rgb(0_0_0/calc(0.8*var(--shadow-strength)))] pointer-events-auto max-h-[85vh] overflow-y-auto custom-scrollbar z-[60]"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -298,7 +305,7 @@ export default function Navbar() {
                     <motion.div 
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
-                      className="flex flex-col gap-3 pl-4 border-l border-white/10 mt-2"
+                      className="flex flex-col gap-3 pl-4 border-l border-overlay/10 mt-2"
                     >
                       {services.map((service) => (
                         <Link
@@ -320,7 +327,7 @@ export default function Navbar() {
               ))}
             </div>
 
-            <div className="mt-4 pt-6 border-t border-white/10 flex flex-col gap-4">
+            <div className="mt-4 pt-6 border-t border-overlay/10 flex flex-col gap-4">
               <Link
                 to="/contact"
                 onClick={() => setIsOpen(false)}
@@ -329,9 +336,14 @@ export default function Navbar() {
                 Start a Project
               </Link>
               <div className="flex items-center justify-between px-4">
-                <span className="text-neutral-400 text-sm font-medium">Dark Mode</span>
-                <button className="bg-white/5 p-3 rounded-full border border-white/10">
-                  <Sun className="w-5 h-5 text-foreground" />
+                <span className="text-neutral-400 text-sm font-medium">{theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${nextTheme} mode`}
+                  className="bg-overlay/5 p-3 rounded-full border border-overlay/10"
+                >
+                  <ThemeIcon className="w-5 h-5 text-foreground" />
                 </button>
               </div>
             </div>

@@ -5,7 +5,7 @@ import ContactForm from '@/src/components/ContactForm';
 import { siteContent } from '@/src/data/content';
 
 const sectionHeading = 'text-3xl md:text-5xl font-extrabold tracking-tighter mb-10';
-const contactRow = 'group flex items-center gap-4 rounded-2xl p-3 -mx-3 hover:bg-white/5 transition-colors';
+const contactRow = 'group flex items-center gap-4 rounded-2xl p-3 -mx-3 hover:bg-overlay/5 transition-colors';
 const contactIcon = 'w-11 h-11 rounded-full bg-primary/10 text-accent flex items-center justify-center flex-shrink-0';
 
 export default function Contact() {
@@ -60,7 +60,7 @@ export default function Contact() {
             <p className="text-neutral-400 mt-6">We are based in {location}.</p>
           </div>
 
-          <div className="lg:col-span-7 bg-surface border border-white/5 rounded-3xl p-6 md:p-10">
+          <div className="lg:col-span-7 bg-surface border border-overlay/5 rounded-3xl p-6 md:p-10">
             <ContactForm key={service} initialService={service} />
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function Contact() {
           <h2 className={sectionHeading}>What happens next</h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {nextSteps.map((step, i) => (
-              <li key={step.title} className="border-t border-white/20 pt-6">
+              <li key={step.title} className="border-t border-overlay/20 pt-6">
                 <div className="text-accent font-bold mb-3">{i + 1}</div>
                 <h3 className="text-xl font-bold mb-2">{step.title}</h3>
                 <p className="text-neutral-400 leading-relaxed">{step.text}</p>

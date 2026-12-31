@@ -111,7 +111,7 @@ export default function Home() {
       {/* Infinite Scroll Marquee Section */}
       <Link 
         to="/contact" 
-        className="block bg-background border-y border-white/5 py-20 overflow-hidden group relative"
+        className="block bg-background border-y border-overlay/5 py-20 overflow-hidden group relative"
       >
         <div className="flex flex-col gap-4 md:gap-8">
           {/* Row 1: Left to Right */}
@@ -216,7 +216,7 @@ export default function Home() {
             <div className="lg:w-1/3 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 text-sm font-bold text-foreground mb-6">
-                  <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-foreground" />
                   Blog
                 </div>
                 <h2 className="text-5xl lg:text-7xl font-bold tracking-tighter leading-[0.9] mb-12">
@@ -234,13 +234,13 @@ export default function Home() {
               <div className="hidden lg:flex gap-4 mt-24">
                 <button 
                   onClick={() => scroll('left')}
-                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                  className="w-12 h-12 rounded-full border border-overlay/20 flex items-center justify-center hover:bg-overlay/10 transition-colors"
                 >
                   <ArrowLeft className="w-5 h-5 text-foreground" />
                 </button>
                 <button 
                   onClick={() => scroll('right')}
-                  className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                  className="w-12 h-12 rounded-full border border-overlay/20 flex items-center justify-center hover:bg-overlay/10 transition-colors"
                 >
                   <ArrowRight className="w-5 h-5 text-foreground" />
                 </button>
@@ -262,7 +262,7 @@ export default function Home() {
                     transition={{ delay: index * 0.1 }}
                     className="flex-shrink-0 w-[85vw] md:w-[400px] group cursor-pointer"
                   >
-                    <Link to={`/blog/${post.slug}`} className="block h-full p-4 rounded-[2.5rem] border border-white/35 hover:border-accent transition-colors">
+                    <Link to={`/blog/${post.slug}`} className="block h-full p-4 rounded-[2.5rem] border border-overlay/35 hover:border-accent transition-colors">
                       <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-surface mb-6">
                         <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                       </div>

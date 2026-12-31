@@ -69,7 +69,7 @@ export default function Blog() {
           </motion.h1>
           
           {/* Category Filter */}
-          <div className="flex flex-wrap gap-4 items-center border-y border-white/5 py-8">
+          <div className="flex flex-wrap gap-4 items-center border-y border-overlay/5 py-8">
             {[{ id: undefined, name: 'All' }, ...categories].map((cat) => (
               <button
                 key={cat.id ?? 'all'}
@@ -90,7 +90,7 @@ export default function Blog() {
         {/* Featured Post */}
         {featuredPost && (
           <section className="mb-32">
-            <Link to={`/blog/${featuredPost.slug}`} className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center p-4 md:p-6 rounded-[2.5rem] md:rounded-[3rem] border border-white/35 hover:border-accent transition-colors">
+            <Link to={`/blog/${featuredPost.slug}`} className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center p-4 md:p-6 rounded-[2.5rem] md:rounded-[3rem] border border-overlay/35 hover:border-accent transition-colors">
               <div className="relative aspect-[16/9] lg:aspect-square rounded-[1.5rem] overflow-hidden bg-surface">
                 <PostImage post={featuredPost} className="grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105" />
               </div>
@@ -125,7 +125,7 @@ export default function Blog() {
                 transition={{ delay: index * 0.1 }}
                 className={index % 3 === 1 ? "lg:mt-20" : ""}
               >
-                <Link to={`/blog/${post.slug}`} className="group block h-full p-4 rounded-[2.5rem] border border-white/35 hover:border-accent transition-colors">
+                <Link to={`/blog/${post.slug}`} className="group block h-full p-4 rounded-[2.5rem] border border-overlay/35 hover:border-accent transition-colors">
                   <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-surface mb-6">
                     <PostImage post={post} className="grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                   </div>

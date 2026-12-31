@@ -6,7 +6,7 @@ import { siteContent } from '@/src/data/content';
 
 export default function Footer() {
   return (
-    <footer className="bg-background pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-background pt-32 pb-12 px-6 border-t border-overlay/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative">
         {/* Top Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
@@ -83,7 +83,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-wrap justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+        <div className="pt-8 border-t border-overlay/5 flex flex-wrap justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
           <div className="flex items-center gap-8">
             <Logo variant="wordmark" className="h-4 w-auto" />
             <span>{`© ${new Date().getFullYear()} Browsi Agency`}</span>

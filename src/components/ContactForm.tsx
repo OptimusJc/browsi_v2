@@ -14,11 +14,11 @@ const NOT_SURE = 'Not sure yet';
 
 const label = 'block font-bold mb-2';
 const input =
-  'w-full scroll-mt-40 bg-surface-light border border-white/15 rounded-2xl px-5 py-4 placeholder:text-neutral-400 focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors aria-invalid:border-red-400';
+  'w-full scroll-mt-40 bg-surface-light border border-overlay/15 rounded-2xl px-5 py-4 placeholder:text-neutral-400 focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors aria-invalid:border-red-400';
 const primaryButton =
   'flex-1 bg-primary text-on-primary px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:brightness-90 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 const secondaryButton =
-  'flex-1 border border-white/20 px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:bg-white/5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+  'flex-1 border border-overlay/20 px-6 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:bg-overlay/5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 function validate(values: Values): Errors {
   const errors: Errors = {};
@@ -181,7 +181,7 @@ const ContactForm: React.FC<{ initialService?: string }> = ({ initialService = '
                 'cursor-pointer rounded-full border px-5 py-3 text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent',
                 values.service === service.id
                   ? 'bg-primary border-primary text-on-primary'
-                  : 'border-white/20 text-neutral-300 hover:bg-white/5',
+                  : 'border-overlay/20 text-neutral-300 hover:bg-overlay/5',
               )}
             >
               <input
