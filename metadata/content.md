@@ -1,8 +1,8 @@
 # Browsi: Site Copy & Brand Narrative
 
 ## Home Page
-- **Hero Headline:** Browsi: Elevating the Standard of Every Click.
-- **Sub-headline:** We don't just build websites; we engineer the way the world browses. Browsi turns passive browsing into active engagement, creating digital experiences that feel as natural as breathing.
+- **Hero Headline:** Websites and software that solve business problems.
+- **Sub-headline:** Browsi is a web agency in Nairobi, Kenya. We build websites, online stores and business systems for SMEs and corporates, so customers can find you and your team spends less time on paperwork.
 
 ## Services
 The text for the services pages is in `src/data/services.ts`.

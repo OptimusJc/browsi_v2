@@ -40,11 +40,11 @@ export default function Home() {
             {siteContent.home.hero.toUpperCase()}
           </h1>
           <div className="flex items-center justify-center gap-4 text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-neutral-400">
-            <span>Performance</span>
+            <span>Websites</span>
             <div className="w-2 h-2 rounded-full bg-primary" />
-            <span>Intuition</span>
+            <span>Stores</span>
             <div className="w-2 h-2 rounded-full bg-primary" />
-            <span>Impact</span>
+            <span>Systems</span>
           </div>
         </motion.div>
 
@@ -80,7 +80,7 @@ export default function Home() {
       {/* Capabilities Section */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <p className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-12">Our Capabilities</p>
+          <p className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-12">What we do</p>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
             {siteContent.services.modules.map((service) => (
               <Link 
@@ -92,6 +92,7 @@ export default function Home() {
                   {service.title}
                   <ArrowUpRight className="w-8 h-8 md:w-12 md:h-12 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 group-hover:-translate-y-2 transition-all duration-500 text-primary" />
                 </h3>
+                <p className="mt-2 text-lg text-neutral-400">{service.short}</p>
               </Link>
             ))}
           </div>
@@ -118,7 +119,7 @@ export default function Home() {
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
                   <span className="text-6xl md:text-[8vw] font-bold tracking-tighter text-foreground">
-                    Ready to start browsing your future?
+                    Need a website, store or system?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                     <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
@@ -140,7 +141,7 @@ export default function Home() {
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-8">
                   <span className="text-6xl md:text-[8vw] font-medium tracking-tighter text-foreground">
-                    Ready to start browsing your future?
+                    Need a website, store or system?
                   </span>
                   <div className="w-12 h-12 md:w-24 md:h-24 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                     <ArrowUpRight className="w-6 h-6 md:w-12 md:h-12 text-on-primary stroke-[3]" />
@@ -210,7 +211,7 @@ export default function Home() {
                   Blog
                 </div>
                 <h2 className="text-5xl lg:text-7xl font-bold tracking-tighter leading-[0.9] mb-12">
-                  The latest from our design studio
+                  Articles on web design, speed and AI
                 </h2>
                 <SplitButton 
                   text="View the blog" 

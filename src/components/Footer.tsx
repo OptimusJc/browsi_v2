@@ -11,10 +11,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
           <div>
             <h2 className="text-6xl md:text-7xl font-extrabold tracking-tighter mb-12 leading-tight">
-              Do you like<br />what you see?
+              Have a project<br />in mind?
             </h2>
             <div className="flex flex-wrap items-center gap-8">
-              <SplitButton text="Start a project" to="/contact" size="lg" />
+              <SplitButton text="Tell us what you need" to="/contact" size="lg" />
             </div>
           </div>
 
@@ -52,14 +52,14 @@ export default function Footer() {
           <div className="max-w-md">
             <div className="text-3xl font-black tracking-tighter mb-4">Browsi<span className="text-primary">.</span></div>
             <p className="text-neutral-400 font-medium leading-relaxed">
-              We build the high-performance foundations your business needs to grow. Every line of code is written with scalability and speed as the primary objectives.
+              We build websites, online stores and business systems for SMEs and corporates in Kenya.
             </p>
             <div className="flex items-center justify-start pt-8 gap-2 text-xs font-bold tracking-[0.3em] uppercase text-neutral-400">
-              <span>Performance</span>
+              <span>Websites</span>
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span>Intuition</span>
+              <span>Stores</span>
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span>Impact</span>
+              <span>Systems</span>
             </div>
           </div>
           <div className="flex flex-col gap-4 lg:items-end text-neutral-400 text-sm font-medium">
